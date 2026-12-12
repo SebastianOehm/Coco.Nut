@@ -2,7 +2,6 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="clr-namespace:CocoNut.Localization;assembly=CocoNut.Localization"
         xmlns:controls="clr-namespace:CocoNut.App.Controls"
-        xmlns:conv="clr-namespace:CocoNut.App.Converters"
         xmlns:vm="clr-namespace:CocoNut.App.ViewModels"
         x:Class="CocoNut.App.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
@@ -93,6 +92,58 @@
     <Style Selector="Button.infoIcon.overridden PathIcon">
       <Setter Property="Foreground" Value="{DynamicResource UpsInfoOverrideBrush}" />
     </Style>
+
+    <!-- Status flag badges (connection box). -->
+    <Style Selector="Border.flag">
+      <Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="6,2" />
+      <Setter Property="Margin" Value="0,0,4,4" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="Border.flag TextBlock">
+      <Setter Property="FontSize" Value="11" />
+      <Setter Property="Opacity" Value="0.6" />
+    </Style>
+    <Style Selector="Border.flag PathIcon">
+      <Setter Property="Width" Value="10" />
+      <Setter Property="Height" Value="10" />
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="Border.flag.active TextBlock">
+      <Setter Property="Opacity" Value="1" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Border.flag.active PathIcon">
+      <Setter Property="IsVisible" Value="True" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Border.flag.onLine">
+      <Setter Property="BorderBrush" Value="#2E7D32" />
+    </Style>
+    <Style Selector="Border.flag.onLine.active">
+      <Setter Property="Background" Value="#2E7D32" />
+    </Style>
+    <Style Selector="Border.flag.onBattery">
+      <Setter Property="BorderBrush" Value="#F9A825" />
+    </Style>
+    <Style Selector="Border.flag.onBattery.active">
+      <Setter Property="Background" Value="#F9A825" />
+    </Style>
+    <!-- Dark text and check mark: white on this yellow is only about 2:1 contrast. -->
+    <Style Selector="Border.flag.onBattery.active TextBlock">
+      <Setter Property="Foreground" Value="#1F1F1F" />
+    </Style>
+    <Style Selector="Border.flag.onBattery.active PathIcon">
+      <Setter Property="Foreground" Value="#1F1F1F" />
+    </Style>
+    <Style Selector="Border.flag.batteryLow, Border.flag.overload">
+      <Setter Property="BorderBrush" Value="#D32F2F" />
+    </Style>
+    <Style Selector="Border.flag.batteryLow.active, Border.flag.overload.active">
+      <Setter Property="Background" Value="#D32F2F" />
+    </Style>
   </Window.Styles>
   <Grid RowDefinitions="Auto,*,200">
     <Menu Grid.Row="0">
@@ -138,23 +189,32 @@
           <Border BorderThickness="1" BorderBrush="Gray" CornerRadius="4" Padding="10">
             <StackPanel Spacing="8">
               <TextBlock Text="{Binding ConnectionStatusText}" FontWeight="Bold" TextWrapping="Wrap" />
+              <!-- Active flags are filled, bold and carry a check mark; inactive ones are only outlined and dimmed, so the
+                   state does not depend on telling two shades of the same color apart. -->
               <WrapPanel>
-                <Border Background="#2E7D32" CornerRadius="4" Padding="6,2" Margin="0,0,4,4"
-                        Opacity="{Binding IndicatorOnLine, Converter={x:Static conv:BoolToOpacityConverter.Instance}}">
-                  <TextBlock Text="{x:Static loc:Strings.Main_Flag_OnLine}" Foreground="White" FontSize="11" />
+                <Border Classes="flag onLine" Classes.active="{Binding IndicatorOnLine}">
+                  <StackPanel Orientation="Horizontal" Spacing="3">
+                    <PathIcon Data="{StaticResource CheckIcon}" />
+                    <TextBlock Text="{x:Static loc:Strings.Main_Flag_OnLine}" />
+                  </StackPanel>
                 </Border>
-                <Border Background="#F9A825" CornerRadius="4" Padding="6,2" Margin="0,0,4,4"
-                        Opacity="{Binding IndicatorOnBattery, Converter={x:Static conv:BoolToOpacityConverter.Instance}}">
-                  <!-- Dark text: white on this yellow is only about 2:1 contrast. -->
-                  <TextBlock Text="{x:Static loc:Strings.Main_Flag_OnBattery}" Foreground="#1F1F1F" FontSize="11" />
+                <Border Classes="flag onBattery" Classes.active="{Binding IndicatorOnBattery}">
+                  <StackPanel Orientation="Horizontal" Spacing="3">
+                    <PathIcon Data="{StaticResource CheckIcon}" />
+                    <TextBlock Text="{x:Static loc:Strings.Main_Flag_OnBattery}" />
+                  </StackPanel>
                 </Border>
-                <Border Background="#D32F2F" CornerRadius="4" Padding="6,2" Margin="0,0,4,4"
-                        Opacity="{Binding IndicatorLowBattery, Converter={x:Static conv:BoolToOpacityConverter.Instance}}">
-                  <TextBlock Text="{x:Static loc:Strings.Main_Flag_BatteryLow}" Foreground="White" FontSize="11" />
+                <Border Classes="flag batteryLow" Classes.active="{Binding IndicatorLowBattery}">
+                  <StackPanel Orientation="Horizontal" Spacing="3">
+                    <PathIcon Data="{StaticResource CheckIcon}" />
+                    <TextBlock Text="{x:Static loc:Strings.Main_Flag_BatteryLow}" />
+                  </StackPanel>
                 </Border>
-                <Border Background="#D32F2F" CornerRadius="4" Padding="6,2" Margin="0,0,4,4"
-                        Opacity="{Binding IndicatorOverload, Converter={x:Static conv:BoolToOpacityConverter.Instance}}">
-                  <TextBlock Text="{x:Static loc:Strings.Main_Flag_Overload}" Foreground="White" FontSize="11" />
+                <Border Classes="flag overload" Classes.active="{Binding IndicatorOverload}">
+                  <StackPanel Orientation="Horizontal" Spacing="3">
+                    <PathIcon Data="{StaticResource CheckIcon}" />
+                    <TextBlock Text="{x:Static loc:Strings.Main_Flag_Overload}" />
+                  </StackPanel>
                 </Border>
               </WrapPanel>
               <ItemsControl ItemsSource="{Binding ActiveStatusFlags}">
