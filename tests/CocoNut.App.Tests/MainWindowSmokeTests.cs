@@ -305,17 +305,41 @@ public class MainWindowSmokeTests
         Assert.Equal(1, exits);
     }
 
-    [Theory]
-    [InlineData("Cmd+OemComma", Key.OemComma)]
-    [InlineData("Cmd+Y", Key.Y)]
-    [InlineData("Cmd+Q", Key.Q)]
-    public void The_macOS_shortcuts_parse_to_the_command_key(string gesture, Key key)
+    [Fact]
+    public void The_macOS_shortcuts_use_the_command_key_and_match_the_menu()
     {
-        // The macOS branch of MainWindow's OnPlatform gestures cannot run here; make sure its strings are valid.
-        var parsed = KeyGesture.Parse(gesture);
+        // The macOS branch of MainWindow's OnPlatform gestures cannot run here, so read them from the XAML itself: every
+        // key binding must use Cmd on macOS and Ctrl elsewhere, and its menu item must show the same gestures.
+        var xaml = File.ReadAllText(MainWindowXamlPath());
+        const string OnPlatform = @"\{OnPlatform Default='(?<default>[^']+)', macOS='(?<mac>[^']+)'\}";
+        var bindings = System.Text.RegularExpressions.Regex.Matches(xaml, $"<KeyBinding Gesture=\"{OnPlatform}\"")
+            .Select(m => (Default: m.Groups["default"].Value, Mac: m.Groups["mac"].Value))
+            .ToList();
+        var menuGestures = System.Text.RegularExpressions.Regex.Matches(xaml, $"InputGesture=\"{OnPlatform}\"")
+            .Select(m => (Default: m.Groups["default"].Value, Mac: m.Groups["mac"].Value))
+            .ToList();
 
-        Assert.Equal(key, parsed.Key);
-        Assert.Equal(KeyModifiers.Meta, parsed.KeyModifiers);
+        Assert.Equal(3, bindings.Count);
+        Assert.Equal(bindings.OrderBy(b => b.Default), menuGestures.OrderBy(g => g.Default));
+        foreach (var (defaultGesture, macGesture) in bindings)
+        {
+            Assert.Equal(KeyModifiers.Control, KeyGesture.Parse(defaultGesture).KeyModifiers);
+            Assert.Equal(KeyModifiers.Meta, KeyGesture.Parse(macGesture).KeyModifiers);
+        }
+    }
+
+    private static string MainWindowXamlPath()
+    {
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            var path = Path.Combine(directory.FullName, "src", "CocoNut.App", "Views", "MainWindow.axaml");
+            if (File.Exists(path))
+            {
+                return path;
+            }
+        }
+
+        throw new FileNotFoundException("MainWindow.axaml not found above the test output directory.");
     }
 
     [AvaloniaFact]
