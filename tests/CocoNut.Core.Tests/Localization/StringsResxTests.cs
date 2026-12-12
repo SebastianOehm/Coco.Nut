@@ -66,6 +66,31 @@ public sealed class StringsResxTests
         Assert.Empty(empty);
     }
 
+    /// <summary>
+    /// A stray line break at the end of a value (as the WinNUT import once left in fr-FR's "Calibrage") makes a tab
+    /// header taller than the others and leaks into every text the value is inserted into.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(CultureNames))]
+    public void CultureResx_ValuesHaveNoLeadingOrTrailingWhitespace(string culture)
+    {
+        var translated = LoadValues(CultureResxPath(culture));
+
+        var padded = translated.Where(pair => pair.Value is { } value && value != value.Trim()).Select(pair => pair.Key);
+
+        Assert.Empty(padded);
+    }
+
+    [Fact]
+    public void NeutralResx_ValuesHaveNoLeadingOrTrailingWhitespace()
+    {
+        var neutral = LoadValues(NeutralResxPath);
+
+        var padded = neutral.Where(pair => pair.Value is { } value && value != value.Trim()).Select(pair => pair.Key);
+
+        Assert.Empty(padded);
+    }
+
     [Theory]
     [MemberData(nameof(CultureNames))]
     public void CultureResx_PlaceholdersMatchTheNeutralString(string culture)

@@ -503,8 +503,7 @@ Valeur acceptée: valeur numérique de 0 à 999.</value>
 Valeur acceptée: valeur numérique de 0 à 999.</value>
   </data>
   <data name="Prefs_Calibration_Tab" xml:space="preserve">
-    <value>Calibrage
-</value>
+    <value>Calibrage</value>
   </data>
   <data name="Prefs_Connection_CredentialsHint" xml:space="preserve">
     <value>Identifiants de connexion au server Nut (laisser vide si non requis)</value>
@@ -890,8 +889,7 @@ Temps restant : {1}</value>
     <value>Bypass</value>
   </data>
   <data name="UpsStatus_CAL" xml:space="preserve">
-    <value>Calibrage
-</value>
+    <value>Calibrage</value>
   </data>
   <data name="UpsStatus_CHRG" xml:space="preserve">
     <value>En charge</value>
