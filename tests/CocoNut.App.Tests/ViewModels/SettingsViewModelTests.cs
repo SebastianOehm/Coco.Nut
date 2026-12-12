@@ -112,6 +112,90 @@ public sealed class SettingsViewModelTests : IDisposable
     }
 
     [Fact]
+    public void Valid_settings_mark_no_tab_and_show_no_hint()
+    {
+        var f = Build();
+
+        Assert.False(f.ViewModel.HasConnectionErrors);
+        Assert.False(f.ViewModel.HasCalibrationErrors);
+        Assert.False(f.ViewModel.HasPowerErrors);
+        Assert.False(f.ViewModel.HasRulesErrors);
+        Assert.False(f.ViewModel.HasHistoryErrors);
+        Assert.Null(f.ViewModel.InvalidSettingsText);
+    }
+
+    [Fact]
+    public void Errors_mark_their_tabs_and_the_hint_names_them()
+    {
+        var f = Build();
+
+        f.ViewModel.InputVoltageMin = 250;
+        f.ViewModel.InputVoltageMax = 200;
+        f.ViewModel.Port = 0;
+
+        Assert.True(f.ViewModel.HasConnectionErrors);
+        Assert.True(f.ViewModel.HasCalibrationErrors);
+        Assert.False(f.ViewModel.HasPowerErrors);
+        Assert.False(f.ViewModel.HasRulesErrors);
+        Assert.False(f.ViewModel.HasHistoryErrors);
+        Assert.Equal(
+            string.Format(CultureInfo.CurrentCulture, Strings.Prefs_InvalidSettings_Tabs, $"{Strings.Prefs_Connection_Tab}, {Strings.Prefs_Calibration_Tab}"),
+            f.ViewModel.InvalidSettingsText);
+    }
+
+    [Fact]
+    public void Shutdown_and_history_errors_mark_their_tabs()
+    {
+        var f = Build();
+
+        f.ViewModel.BatteryChargeFloor = 150;
+        f.ViewModel.HistoryRetentionDays = 0;
+
+        Assert.False(f.ViewModel.HasConnectionErrors);
+        Assert.False(f.ViewModel.HasCalibrationErrors);
+        Assert.True(f.ViewModel.HasPowerErrors);
+        Assert.False(f.ViewModel.HasRulesErrors);
+        Assert.True(f.ViewModel.HasHistoryErrors);
+        Assert.Equal(
+            string.Format(CultureInfo.CurrentCulture, Strings.Prefs_InvalidSettings_Tabs, $"{Strings.Prefs_Power_Tab}, {Strings.Prefs_History_Tab}"),
+            f.ViewModel.InvalidSettingsText);
+    }
+
+    [Fact]
+    public void The_hint_joins_the_tab_names_with_the_language_s_separator()
+    {
+        Strings.Culture = CultureInfo.GetCultureInfo("zh-CN");
+        try
+        {
+            var f = Build();
+
+            f.ViewModel.InputVoltageMin = 250;
+            f.ViewModel.InputVoltageMax = 200;
+            f.ViewModel.Port = 0;
+
+            Assert.Contains($"{Strings.Prefs_Connection_Tab}、{Strings.Prefs_Calibration_Tab}", f.ViewModel.InvalidSettingsText, StringComparison.Ordinal);
+        }
+        finally
+        {
+            Strings.Culture = CultureInfo.GetCultureInfo("en");
+        }
+    }
+
+    [Fact]
+    public void Fixing_the_errors_clears_the_tab_marks_and_the_hint()
+    {
+        var f = Build();
+        f.ViewModel.Host = string.Empty;
+        Assert.True(f.ViewModel.HasConnectionErrors);
+        Assert.NotNull(f.ViewModel.InvalidSettingsText);
+
+        f.ViewModel.Host = "nutserver2";
+
+        Assert.False(f.ViewModel.HasConnectionErrors);
+        Assert.Null(f.ViewModel.InvalidSettingsText);
+    }
+
+    [Fact]
     public void Fixing_the_only_error_clears_it_and_allows_saving_again()
     {
         var f = Build();
@@ -373,18 +457,77 @@ public sealed class SettingsViewModelTests : IDisposable
     }
 
     [Fact]
-    public void Cancel_does_not_save()
+    public async Task Cancel_does_not_save()
     {
         var f = Build();
         var closed = false;
         f.ViewModel.CloseRequested += (_, _) => closed = true;
+        f.ViewModel.ConfirmAsync = (_, _) => Task.FromResult(true);
 
         f.ViewModel.Host = "should-not-be-saved";
-        f.ViewModel.CancelCommand.Execute(null);
+        await f.ViewModel.CancelCommand.ExecuteAsync(null);
 
         Assert.True(closed);
         Assert.NotEqual("should-not-be-saved", f.Settings.Current.Connection.Host);
         Assert.Equal(0, f.Store.SaveCount);
+    }
+
+    [Fact]
+    public async Task Cancel_without_changes_closes_without_asking()
+    {
+        var f = Build();
+        var closed = false;
+        var asked = 0;
+        f.ViewModel.CloseRequested += (_, _) => closed = true;
+        f.ViewModel.ConfirmAsync = (_, _) => { asked++; return Task.FromResult(false); };
+
+        Assert.False(f.ViewModel.HasUnsavedChanges);
+        await f.ViewModel.CancelCommand.ExecuteAsync(null);
+
+        Assert.True(closed);
+        Assert.Equal(0, asked);
+    }
+
+    [Fact]
+    public async Task Cancel_with_changes_asks_and_keeps_the_window_open_when_declined()
+    {
+        var f = Build();
+        var closed = false;
+        string? askedTitle = null;
+        f.ViewModel.CloseRequested += (_, _) => closed = true;
+        f.ViewModel.ConfirmAsync = (title, _) => { askedTitle = title; return Task.FromResult(false); };
+
+        f.ViewModel.Host = "edited";
+        await f.ViewModel.CancelCommand.ExecuteAsync(null);
+
+        Assert.Equal(Strings.Prefs_DiscardChanges_Title, askedTitle);
+        Assert.False(closed);
+        Assert.Equal("edited", f.ViewModel.Host);
+        Assert.True(f.ViewModel.HasUnsavedChanges);
+    }
+
+    [Fact]
+    public void A_value_changed_back_is_not_an_unsaved_change()
+    {
+        var f = Build();
+        var original = f.ViewModel.Host;
+
+        f.ViewModel.Host = "edited";
+        Assert.True(f.ViewModel.HasUnsavedChanges);
+
+        f.ViewModel.Host = original;
+        Assert.False(f.ViewModel.HasUnsavedChanges);
+    }
+
+    [Fact]
+    public async Task Apply_leaves_no_unsaved_changes()
+    {
+        var f = Build();
+
+        f.ViewModel.Host = "applied";
+        await f.ViewModel.ApplyCommand.ExecuteAsync(null);
+
+        Assert.False(f.ViewModel.HasUnsavedChanges);
     }
 
     [Fact]

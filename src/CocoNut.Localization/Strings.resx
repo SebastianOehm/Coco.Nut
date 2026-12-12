@@ -508,8 +508,8 @@ along with this program. If not, see https://www.gnu.org/licenses/.</value>
     <comment>Main window Connection menu: connect to the NUT server.</comment>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
-    <value>Connection</value>
-    <comment>Main window menu bar: 'Connection' top-level menu.</comment>
+    <value>_Connection</value>
+    <comment>Main window menu bar: 'Connection' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters. Avalonia only matches Latin letters (A-Z): in another script, leave the underscore out or add a Latin one in parentheses, as zh-CN does ("文件(_F)").</comment>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>Disconnect</value>
@@ -520,12 +520,12 @@ along with this program. If not, see https://www.gnu.org/licenses/.</value>
     <comment>Main window File menu: exits the application.</comment>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
-    <value>File</value>
-    <comment>Main window menu bar: 'File' top-level menu.</comment>
+    <value>_File</value>
+    <comment>Main window menu bar: 'File' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters. Avalonia only matches Latin letters (A-Z): in another script, leave the underscore out or add a Latin one in parentheses, as zh-CN does ("文件(_F)").</comment>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
-    <value>Help</value>
-    <comment>Main window menu bar: 'Help' top-level menu.</comment>
+    <value>_Help</value>
+    <comment>Main window menu bar: 'Help' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters. Avalonia only matches Latin letters (A-Z): in another script, leave the underscore out or add a Latin one in parentheses, as zh-CN does ("文件(_F)").</comment>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>History</value>
@@ -544,8 +544,8 @@ along with this program. If not, see https://www.gnu.org/licenses/.</value>
     <comment>Main window File menu: opens the UPS variables window.</comment>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
-    <value>View</value>
-    <comment>Main window menu bar: 'View' top-level menu (choice between the gauge and the digital display).</comment>
+    <value>_View</value>
+    <comment>Main window menu bar: 'View' top-level menu (choice between the gauge and the digital display). The underscore marks the Alt access key; the four top-level menus need different letters. Avalonia only matches Latin letters (A-Z): in another script, leave the underscore out or add a Latin one in parentheses, as zh-CN does ("文件(_F)").</comment>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>Unknown</value>
@@ -671,7 +671,17 @@ Accepted value: numeric value from 0 to 999.</value>
   </data>
   <data name="Prefs_Calibration_Load" xml:space="preserve">
     <value>UPS load</value>
-    <comment>Settings &gt; Calibration: row label for the UPS load gauge (no min/max, always 0-100%).</comment>
+    <comment>Settings &gt; Calibration: row label for the UPS load gauge's min/max fields (0-100%).</comment>
+  </data>
+  <data name="Prefs_Calibration_Load_MinToolTip" xml:space="preserve">
+    <value>Minimum UPS load in percent.
+Accepted value: numeric value from 0 to 100.</value>
+    <comment>Settings &gt; Calibration: tooltip for the minimum UPS load field.</comment>
+  </data>
+  <data name="Prefs_Calibration_Load_MaxToolTip" xml:space="preserve">
+    <value>Maximum UPS load in percent.
+Accepted value: numeric value from 0 to 100.</value>
+    <comment>Settings &gt; Calibration: tooltip for the maximum UPS load field.</comment>
   </data>
   <data name="Prefs_Calibration_Max" xml:space="preserve">
     <value>Max</value>
@@ -1012,6 +1022,26 @@ Accepted value: numeric value from 0 to 3600.</value>
   <data name="Prefs_Title" xml:space="preserve">
     <value>Options</value>
     <comment>Settings window title.</comment>
+  </data>
+  <data name="Prefs_InvalidSettings" xml:space="preserve">
+    <value>Some settings are invalid. Fix them to save.</value>
+    <comment>Settings window: shown next to the disabled OK/Apply buttons while a setting is invalid and no tab can be named.</comment>
+  </data>
+  <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
+    <value>Fix the marked settings to save: {0}</value>
+    <comment>Settings window: shown next to the disabled OK/Apply buttons while a setting is invalid. {0} = the names of the tabs with problems, comma-separated (e.g. "Calibration, Rules").</comment>
+  </data>
+  <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
+    <value>{0}, {1}</value>
+    <comment>Settings window: joins two tab names in the list of Prefs_InvalidSettings_Tabs; applied repeatedly for more than two. {0} = the names so far, {1} = the next name. Use the language's list separator (Chinese: 、).</comment>
+  </data>
+  <data name="Prefs_DiscardChanges_Title" xml:space="preserve">
+    <value>Discard changes?</value>
+    <comment>Settings window: title of the confirmation asked before Cancel, Escape or the close button discards unsaved changes.</comment>
+  </data>
+  <data name="Prefs_DiscardChanges_Message" xml:space="preserve">
+    <value>You have unsaved changes. Close the settings and discard them?</value>
+    <comment>Settings window: message of that confirmation; answered with Yes (discard and close) or No (keep editing).</comment>
   </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Update channel</value>
@@ -1510,6 +1540,26 @@ Remaining time: {1}</value>
     <value>Move down</value>
     <comment>Settings &gt; Rules: button that moves the selected rule down (lower priority).</comment>
   </data>
+  <data name="Prefs_Rules_Add_ToolTip" xml:space="preserve">
+    <value>Add a new rule at the end of the list.</value>
+    <comment>Settings &gt; Rules: tooltip of the Add button (Prefs_Rules_Add).</comment>
+  </data>
+  <data name="Prefs_Rules_Duplicate_ToolTip" xml:space="preserve">
+    <value>Create a copy of the selected rule.</value>
+    <comment>Settings &gt; Rules: tooltip of the Duplicate button (Prefs_Rules_Duplicate).</comment>
+  </data>
+  <data name="Prefs_Rules_Delete_ToolTip" xml:space="preserve">
+    <value>Delete the selected rule.</value>
+    <comment>Settings &gt; Rules: tooltip of the Delete button (Prefs_Rules_Delete).</comment>
+  </data>
+  <data name="Prefs_Rules_MoveUp_ToolTip" xml:space="preserve">
+    <value>Move the selected rule up. Rules higher in the list are evaluated first.</value>
+    <comment>Settings &gt; Rules: tooltip of the Move up button (Prefs_Rules_MoveUp).</comment>
+  </data>
+  <data name="Prefs_Rules_MoveDown_ToolTip" xml:space="preserve">
+    <value>Move the selected rule down. Rules higher in the list are evaluated first.</value>
+    <comment>Settings &gt; Rules: tooltip of the Move down button (Prefs_Rules_MoveDown).</comment>
+  </data>
   <data name="Prefs_Rules_Delete_ConfirmTitle" xml:space="preserve">
     <value>Delete rule</value>
     <comment>Settings &gt; Rules: title of the confirmation dialog before a rule is deleted.</comment>
@@ -1537,6 +1587,10 @@ Remaining time: {1}</value>
   <data name="Prefs_Rules_Name" xml:space="preserve">
     <value>Name</value>
     <comment>Settings &gt; Rules: label of the rule name field.</comment>
+  </data>
+  <data name="Prefs_Rules_Unnamed" xml:space="preserve">
+    <value>(unnamed rule)</value>
+    <comment>Settings &gt; Rules: placeholder shown in the rule list, dimmed and italic, for a rule whose name is empty.</comment>
   </data>
   <data name="Prefs_Rules_Enabled" xml:space="preserve">
     <value>Enabled</value>
@@ -1731,12 +1785,24 @@ Remaining time: {1}</value>
     <comment>Rule summary: suffix of a value trigger that only applies on battery. {0} = the trigger summary so far.</comment>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>On battery for {0} s</value>
-    <comment>Rule summary of an on-battery-for trigger. {0} = seconds.</comment>
+    <value>On battery for {0}</value>
+    <comment>Rule summary of an on-battery-for trigger. {0} = the duration, formatted with the Duration_* units (e.g. "5 min").</comment>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>Connection lost for {0} s</value>
-    <comment>Rule summary of a connection-lost trigger. {0} = seconds.</comment>
+    <value>Connection lost for {0}</value>
+    <comment>Rule summary of a connection-lost trigger. {0} = the duration, formatted with the Duration_* units (e.g. "5 min").</comment>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} h</value>
+    <comment>Rule summaries: the hours part of a duration, e.g. "1 h 30 min". {0} = whole hours.</comment>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} min</value>
+    <comment>Rule summaries: the minutes part of a duration, e.g. "1 h 30 min". {0} = whole minutes.</comment>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+    <comment>Rule summaries: the seconds part of a duration, e.g. "2 min 30 s". {0} = whole seconds.</comment>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>no flags</value>

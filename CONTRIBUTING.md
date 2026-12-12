@@ -46,6 +46,11 @@ These are enforced by the build (as errors, not suggestions) or by `.editorconfi
   protocol I/O in particular must go through the async `INutClient`.
 - Use the invariant culture for parsing/formatting values that come from or go to the NUT protocol; use the current
   UI culture only for user-facing display.
+- **Every input has an accessible name.** A label above a field is a separate text block, so give each `TextBox`,
+  `NumericUpDown` and `ComboBox` an `AutomationProperties.Name` (usually the same string as its label).
+  `SettingsWindowAccessibilityTests` fails on an input in Settings without one.
+- **Error and warning text uses the `error` / `warning` classes** (`<TextBlock Classes="error" ...>`, defined in
+  `App.axaml`), not a fixed color: they have separate light and dark theme colors.
 
 ## Tests
 
@@ -84,6 +89,11 @@ are imported and maintained; the short version:
   will fail CI if you get it wrong.
 - Use `{x:Static loc:Strings.Key}` in XAML and `Strings.Key` / `string.Format(Strings.Culture, ...)` in code - never
   a literal string for anything user-visible.
+- **No leading or trailing whitespace** in a value: it shows up as extra height or spacing wherever the string is
+  used. Checked by `StringsResxTests` (`..._ValuesHaveNoLeadingOrTrailingWhitespace`).
+- **Menu access keys must be Latin letters.** An underscore marks the Alt access key (`_File`), but Avalonia only
+  matches A-Z, so "_Файл" can never fire: in another script leave the underscore out or add a Latin letter in
+  parentheses, as zh-CN does ("文件(_F)"). Checked by `StringsResxTests.MenuAccessKeys_AreLatinLetters`.
 
 ### Adding a new language
 

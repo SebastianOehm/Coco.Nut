@@ -570,12 +570,6 @@ About_AiUsage,ru-RU,"Значительная часть Coco.Nut написан
 About_AiUsage,uk-UA,"Значну частину Coco.Nut написано за допомогою ШІ (Claude від Anthropic, з використанням Claude Code): модель ШІ планувала й перевіряла роботу, а ШІ-субагенти написали більшу частину коду. Усі зміни спрямовувалися й перевірялися супровідниками та покриті автоматичними збірками й тестами. Будь ласка, повідомляйте про проблеми на сторінці проєкту."
 About_AiUsage,zh-CN,Coco.Nut 的大部分内容是在 AI 辅助下编写的（Anthropic 的 Claude，通过 Claude Code）：由一个 AI 模型规划和审查工作，由 AI 子代理编写大部分代码。所有更改均由维护者指导和检查，并有自动构建和测试保障。如有问题，请在项目页面反馈。
 About_AiUsage,zh-TW,Coco.Nut 的大部分內容是在 AI 輔助下撰寫的（Anthropic 的 Claude，透過 Claude Code）：由一個 AI 模型規劃並審查工作，由 AI 子代理撰寫大部分程式碼。所有變更均由維護者指導與檢查，並有自動建置與測試把關。如有問題，請在專案頁面回報。
-Main_Menu_View,de-DE,Ansicht
-Main_Menu_View,fr-FR,Affichage
-Main_Menu_View,ru-RU,Вид
-Main_Menu_View,uk-UA,Вигляд
-Main_Menu_View,zh-CN,视图
-Main_Menu_View,zh-TW,檢視
 Prefs_Misc_DisplayStyle,de-DE,Anzeige im Hauptfenster
 Prefs_Misc_DisplayStyle,fr-FR,Affichage de la fenêtre principale
 Prefs_Misc_DisplayStyle,ru-RU,Отображение в главном окне
@@ -612,3 +606,141 @@ Main_InfoOverride_Watermark,ru-RU,"Оставьте пустым, чтобы у�
 Main_InfoOverride_Watermark,uk-UA,"Залиште порожнім, щоб видалити"
 Main_InfoOverride_Watermark,zh-CN,留空可删除
 Main_InfoOverride_Watermark,zh-TW,留空可刪除
+Prefs_Calibration_Load_MinToolTip,de-DE,"Minimale USV-Last in Prozent.
+Wertebereich: Numerischer Wert von 0 bis 100."
+Prefs_Calibration_Load_MinToolTip,fr-FR,"Charge minimale de l'onduleur en pourcentage.
+Valeur acceptée: valeur numérique de 0 à 100."
+Prefs_Calibration_Load_MinToolTip,ru-RU,"Минимальная нагрузка ИБП в процентах.
+Число от 0 до 100."
+Prefs_Calibration_Load_MinToolTip,uk-UA,"Мінімальне навантаження ДБЖ у відсотках.
+Число від 0 до 100."
+Prefs_Calibration_Load_MinToolTip,zh-CN,"最低 UPS 负载（百分比）。
+取值：0-100 之间的数值。"
+Prefs_Calibration_Load_MinToolTip,zh-TW,最低 UPS 負載（百分比），範圍：0-100 。
+Prefs_Calibration_Load_MaxToolTip,de-DE,"Maximale USV-Last in Prozent.
+Wertebereich: Numerischer Wert von 0 bis 100."
+Prefs_Calibration_Load_MaxToolTip,fr-FR,"Charge maximale de l'onduleur en pourcentage.
+Valeur acceptée: valeur numérique de 0 à 100."
+Prefs_Calibration_Load_MaxToolTip,ru-RU,"Максимальная нагрузка ИБП в процентах.
+Число от 0 до 100."
+Prefs_Calibration_Load_MaxToolTip,uk-UA,"Максимальне навантаження ДБЖ у відсотках.
+Число від 0 до 100."
+Prefs_Calibration_Load_MaxToolTip,zh-CN,"最高 UPS 负载（百分比）。
+取值：0-100 之间的数值。"
+Prefs_Calibration_Load_MaxToolTip,zh-TW,最高 UPS 負載（百分比），範圍：0-100 。
+Prefs_Rules_Add_ToolTip,de-DE,Eine neue Regel am Ende der Liste hinzufügen.
+Prefs_Rules_Add_ToolTip,fr-FR,Ajouter une nouvelle règle à la fin de la liste.
+Prefs_Rules_Add_ToolTip,ru-RU,Добавить новое правило в конец списка.
+Prefs_Rules_Add_ToolTip,uk-UA,Додати нове правило в кінець списку.
+Prefs_Rules_Add_ToolTip,zh-CN,在列表末尾添加新规则。
+Prefs_Rules_Add_ToolTip,zh-TW,在清單末尾新增規則。
+Prefs_Rules_Duplicate_ToolTip,de-DE,Eine Kopie der ausgewählten Regel erstellen.
+Prefs_Rules_Duplicate_ToolTip,fr-FR,Créer une copie de la règle sélectionnée.
+Prefs_Rules_Duplicate_ToolTip,ru-RU,Создать копию выбранного правила.
+Prefs_Rules_Duplicate_ToolTip,uk-UA,Створити копію вибраного правила.
+Prefs_Rules_Duplicate_ToolTip,zh-CN,复制所选规则。
+Prefs_Rules_Duplicate_ToolTip,zh-TW,複製所選規則。
+Prefs_Rules_Delete_ToolTip,de-DE,Die ausgewählte Regel löschen.
+Prefs_Rules_Delete_ToolTip,fr-FR,Supprimer la règle sélectionnée.
+Prefs_Rules_Delete_ToolTip,ru-RU,Удалить выбранное правило.
+Prefs_Rules_Delete_ToolTip,uk-UA,Видалити вибране правило.
+Prefs_Rules_Delete_ToolTip,zh-CN,删除所选规则。
+Prefs_Rules_Delete_ToolTip,zh-TW,刪除所選規則。
+Prefs_Rules_MoveUp_ToolTip,de-DE,Die ausgewählte Regel nach oben verschieben. Regeln weiter oben werden zuerst ausgewertet.
+Prefs_Rules_MoveUp_ToolTip,fr-FR,Monter la règle sélectionnée. Les règles en haut de la liste sont évaluées en premier.
+Prefs_Rules_MoveUp_ToolTip,ru-RU,Переместить выбранное правило вверх. Правила выше в списке проверяются первыми.
+Prefs_Rules_MoveUp_ToolTip,uk-UA,Перемістити вибране правило вгору. Правила вище у списку перевіряються першими.
+Prefs_Rules_MoveUp_ToolTip,zh-CN,将所选规则上移。列表中靠上的规则优先评估。
+Prefs_Rules_MoveUp_ToolTip,zh-TW,將所選規則上移。清單中靠上的規則優先評估。
+Prefs_Rules_MoveDown_ToolTip,de-DE,Die ausgewählte Regel nach unten verschieben. Regeln weiter oben werden zuerst ausgewertet.
+Prefs_Rules_MoveDown_ToolTip,fr-FR,Descendre la règle sélectionnée. Les règles en haut de la liste sont évaluées en premier.
+Prefs_Rules_MoveDown_ToolTip,ru-RU,Переместить выбранное правило вниз. Правила выше в списке проверяются первыми.
+Prefs_Rules_MoveDown_ToolTip,uk-UA,Перемістити вибране правило вниз. Правила вище у списку перевіряються першими.
+Prefs_Rules_MoveDown_ToolTip,zh-CN,将所选规则下移。列表中靠上的规则优先评估。
+Prefs_Rules_MoveDown_ToolTip,zh-TW,將所選規則下移。清單中靠上的規則優先評估。
+Duration_Hours,de-DE,{0} h
+Duration_Hours,fr-FR,{0} h
+Duration_Hours,ru-RU,{0} ч
+Duration_Hours,uk-UA,{0} год
+Duration_Hours,zh-CN,{0} 小时
+Duration_Hours,zh-TW,{0} 小時
+Duration_Minutes,de-DE,{0} min
+Duration_Minutes,fr-FR,{0} min
+Duration_Minutes,ru-RU,{0} мин
+Duration_Minutes,uk-UA,{0} хв
+Duration_Minutes,zh-CN,{0} 分钟
+Duration_Minutes,zh-TW,{0} 分鐘
+Duration_Seconds,de-DE,{0} s
+Duration_Seconds,fr-FR,{0} s
+Duration_Seconds,ru-RU,{0} с
+Duration_Seconds,uk-UA,{0} с
+Duration_Seconds,zh-CN,{0} 秒
+Duration_Seconds,zh-TW,{0} 秒
+Prefs_Rules_Summary_OnBatteryFor,de-DE,{0} im Batteriebetrieb
+Prefs_Rules_Summary_OnBatteryFor,fr-FR,Sur batterie depuis {0}
+Prefs_Rules_Summary_OnBatteryFor,ru-RU,От батареи {0}
+Prefs_Rules_Summary_OnBatteryFor,uk-UA,Від батареї {0}
+Prefs_Rules_Summary_OnBatteryFor,zh-CN,使用电池 {0}
+Prefs_Rules_Summary_OnBatteryFor,zh-TW,使用電池 {0}
+Prefs_Rules_Summary_ConnectionLost,de-DE,Verbindung {0} verloren
+Prefs_Rules_Summary_ConnectionLost,fr-FR,Connexion perdue depuis {0}
+Prefs_Rules_Summary_ConnectionLost,ru-RU,Связь потеряна на {0}
+Prefs_Rules_Summary_ConnectionLost,uk-UA,Зв'язок втрачено на {0}
+Prefs_Rules_Summary_ConnectionLost,zh-CN,连接中断 {0}
+Prefs_Rules_Summary_ConnectionLost,zh-TW,連線中斷 {0}
+Prefs_Rules_Unnamed,de-DE,(Regel ohne Namen)
+Prefs_Rules_Unnamed,fr-FR,(règle sans nom)
+Prefs_Rules_Unnamed,ru-RU,(правило без имени)
+Prefs_Rules_Unnamed,uk-UA,(правило без назви)
+Prefs_Rules_Unnamed,zh-CN,（未命名规则）
+Prefs_Rules_Unnamed,zh-TW,（未命名規則）
+Prefs_Calibration_Tab,fr-FR,Calibrage
+UpsStatus_CAL,fr-FR,Calibrage
+Prefs_InvalidSettings,de-DE,"Einige Einstellungen sind ungültig. Korrigieren Sie sie, um zu speichern."
+Prefs_InvalidSettings,fr-FR,Certains paramètres ne sont pas valides. Corrigez-les pour enregistrer.
+Prefs_InvalidSettings,ru-RU,"Некоторые параметры недопустимы. Исправьте их, чтобы сохранить."
+Prefs_InvalidSettings,uk-UA,"Деякі параметри недійсні. Виправте їх, щоб зберегти."
+Prefs_InvalidSettings,zh-CN,部分设置无效。请修正后再保存。
+Prefs_InvalidSettings,zh-TW,部分設定無效。請修正後再儲存。
+Prefs_InvalidSettings_Tabs,de-DE,"Korrigieren Sie die markierten Einstellungen, um zu speichern: {0}"
+Prefs_InvalidSettings_Tabs,fr-FR,Corrigez les paramètres signalés pour enregistrer : {0}
+Prefs_InvalidSettings_Tabs,ru-RU,"Исправьте отмеченные параметры, чтобы сохранить: {0}"
+Prefs_InvalidSettings_Tabs,uk-UA,"Виправте позначені параметри, щоб зберегти: {0}"
+Prefs_InvalidSettings_Tabs,zh-CN,请修正标记的设置后再保存：{0}
+Prefs_InvalidSettings_Tabs,zh-TW,請修正標記的設定後再儲存：{0}
+Main_Menu_File,de-DE,_Datei
+Main_Menu_File,fr-FR,_Fichier
+Main_Menu_File,zh-CN,文件(_F)
+Main_Menu_File,zh-TW,檔案(_F)
+Main_Menu_Connection,de-DE,_Verbindung
+Main_Menu_Connection,fr-FR,_Connexion
+Main_Menu_Connection,zh-CN,连接(_C)
+Main_Menu_Connection,zh-TW,連線(_C)
+Main_Menu_View,de-DE,_Ansicht
+Main_Menu_View,fr-FR,_Affichage
+Main_Menu_View,ru-RU,Вид
+Main_Menu_View,uk-UA,Вигляд
+Main_Menu_View,zh-CN,视图(_V)
+Main_Menu_View,zh-TW,檢視(_V)
+Main_Menu_Help,de-DE,_Hilfe
+Main_Menu_Help,fr-FR,Ai_de
+Main_Menu_Help,zh-CN,帮助(_H)
+Main_Menu_Help,zh-TW,說明(_H)
+Prefs_InvalidSettings_TabJoin,de-DE,"{0}, {1}"
+Prefs_InvalidSettings_TabJoin,fr-FR,"{0}, {1}"
+Prefs_InvalidSettings_TabJoin,ru-RU,"{0}, {1}"
+Prefs_InvalidSettings_TabJoin,uk-UA,"{0}, {1}"
+Prefs_InvalidSettings_TabJoin,zh-CN,{0}、{1}
+Prefs_InvalidSettings_TabJoin,zh-TW,{0}、{1}
+Prefs_DiscardChanges_Title,de-DE,Änderungen verwerfen?
+Prefs_DiscardChanges_Title,fr-FR,Abandonner les modifications ?
+Prefs_DiscardChanges_Title,ru-RU,Отменить изменения?
+Prefs_DiscardChanges_Title,uk-UA,Скасувати зміни?
+Prefs_DiscardChanges_Title,zh-CN,放弃更改？
+Prefs_DiscardChanges_Title,zh-TW,放棄變更？
+Prefs_DiscardChanges_Message,de-DE,Es gibt ungespeicherte Änderungen. Einstellungen schließen und die Änderungen verwerfen?
+Prefs_DiscardChanges_Message,fr-FR,Certaines modifications ne sont pas enregistrées. Fermer les paramètres et les abandonner ?
+Prefs_DiscardChanges_Message,ru-RU,Есть несохранённые изменения. Закрыть настройки и отменить их?
+Prefs_DiscardChanges_Message,uk-UA,Є незбережені зміни. Закрити налаштування та скасувати їх?
+Prefs_DiscardChanges_Message,zh-CN,有未保存的更改。要关闭设置并放弃这些更改吗？
+Prefs_DiscardChanges_Message,zh-TW,有未儲存的變更。要關閉設定並放棄這些變更嗎？

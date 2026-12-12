@@ -46,4 +46,18 @@ public class RuntimeFormatterTests
 
         Assert.Equal(expected, RuntimeFormatter.FormatCountdown(value));
     }
+
+    [Theory]
+    [InlineData(0, "0 s")]
+    [InlineData(45, "45 s")]
+    [InlineData(60, "1 min")]
+    [InlineData(150, "2 min 30 s")]
+    [InlineData(300, "5 min")]
+    [InlineData(3600, "1 h")]
+    [InlineData(5400, "1 h 30 min")]
+    [InlineData(3661, "1 h 1 min 1 s")]
+    [InlineData(86_400, "24 h")]
+    [InlineData(-5, "0 s")]
+    public void FormatDuration_lists_the_non_zero_parts(int seconds, string expected) =>
+        Assert.Equal(expected, RuntimeFormatter.FormatDuration(TimeSpan.FromSeconds(seconds)));
 }

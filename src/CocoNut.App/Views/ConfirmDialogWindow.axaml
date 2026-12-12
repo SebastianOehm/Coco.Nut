@@ -9,7 +9,7 @@
   <StackPanel Margin="20" Spacing="16">
     <TextBlock Name="MessageTextBlock" TextWrapping="Wrap" />
     <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right">
-      <Button Name="NoButton" Content="{x:Static loc:Strings.Common_No}" />
+      <Button Name="NoButton" Content="{x:Static loc:Strings.Common_No}" IsCancel="True" />
       <Button Name="YesButton" Content="{x:Static loc:Strings.Common_Yes}" Classes="accent" />
     </StackPanel>
   </StackPanel>

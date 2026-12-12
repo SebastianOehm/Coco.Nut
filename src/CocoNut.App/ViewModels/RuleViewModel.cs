@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+using CocoNut.App.Services;
 using CocoNut.Core.Actions;
 using CocoNut.Core.Settings;
 using CocoNut.Core.Ups;
@@ -168,9 +169,13 @@ public sealed partial class RuleViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Summary))]
+    [NotifyPropertyChangedFor(nameof(HasName))]
     private string _name;
 
     partial void OnNameChanged(string value) => Edit(() => Rule.Name = value);
+
+    /// <summary>Whether the rule has a name; the rule list shows a placeholder otherwise (same test as the validator).</summary>
+    public bool HasName => !string.IsNullOrWhiteSpace(Name);
 
     [ObservableProperty]
     private bool _enabled;
@@ -331,10 +336,10 @@ public sealed partial class RuleViewModel : ObservableObject
                 return trigger.OnBatteryOnly ? string.Format(culture, Strings.Prefs_Rules_Summary_OnBatteryOnly, text) : text;
 
             case TriggerKind.OnBatteryFor:
-                return string.Format(culture, Strings.Prefs_Rules_Summary_OnBatteryFor, trigger.DurationSeconds);
+                return string.Format(culture, Strings.Prefs_Rules_Summary_OnBatteryFor, RuntimeFormatter.FormatDuration(TimeSpan.FromSeconds(trigger.DurationSeconds)));
 
             default:
-                return string.Format(culture, Strings.Prefs_Rules_Summary_ConnectionLost, trigger.DurationSeconds);
+                return string.Format(culture, Strings.Prefs_Rules_Summary_ConnectionLost, RuntimeFormatter.FormatDuration(TimeSpan.FromSeconds(trigger.DurationSeconds)));
         }
     }
 

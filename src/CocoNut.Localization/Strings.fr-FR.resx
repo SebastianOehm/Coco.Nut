@@ -355,7 +355,7 @@
     <value>Vérifier la mise à jour</value>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
-    <value>Connexion</value>
+    <value>_Connexion</value>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>Déconnecter</value>
@@ -364,10 +364,10 @@
     <value>Quitter</value>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
-    <value>Fichier</value>
+    <value>_Fichier</value>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
-    <value>Aide</value>
+    <value>Ai_de</value>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>Historique</value>
@@ -379,7 +379,7 @@
     <value>Variable de l'UPS</value>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
-    <value>Affichage</value>
+    <value>_Affichage</value>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>Inconnu</value>
@@ -477,6 +477,14 @@ Valeur acceptée: valeur numérique de 0 à 999.</value>
   <data name="Prefs_Calibration_Load" xml:space="preserve">
     <value>Charge UPS</value>
   </data>
+  <data name="Prefs_Calibration_Load_MinToolTip" xml:space="preserve">
+    <value>Charge minimale de l'onduleur en pourcentage.
+Valeur acceptée: valeur numérique de 0 à 100.</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MaxToolTip" xml:space="preserve">
+    <value>Charge maximale de l'onduleur en pourcentage.
+Valeur acceptée: valeur numérique de 0 à 100.</value>
+  </data>
   <data name="Prefs_Calibration_Max" xml:space="preserve">
     <value>Maxi</value>
   </data>
@@ -495,8 +503,7 @@ Valeur acceptée: valeur numérique de 0 à 999.</value>
 Valeur acceptée: valeur numérique de 0 à 999.</value>
   </data>
   <data name="Prefs_Calibration_Tab" xml:space="preserve">
-    <value>Calibrage
-</value>
+    <value>Calibrage</value>
   </data>
   <data name="Prefs_Connection_CredentialsHint" xml:space="preserve">
     <value>Identifiants de connexion au server Nut (laisser vide si non requis)</value>
@@ -733,6 +740,21 @@ Valeur acceptée: valeur numérique de 0 à 3600.</value>
   <data name="Prefs_Title" xml:space="preserve">
     <value>Préférences</value>
   </data>
+  <data name="Prefs_InvalidSettings" xml:space="preserve">
+    <value>Certains paramètres ne sont pas valides. Corrigez-les pour enregistrer.</value>
+  </data>
+  <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
+    <value>Corrigez les paramètres signalés pour enregistrer : {0}</value>
+  </data>
+  <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Title" xml:space="preserve">
+    <value>Abandonner les modifications ?</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Message" xml:space="preserve">
+    <value>Certaines modifications ne sont pas enregistrées. Fermer les paramètres et les abandonner ?</value>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Branche Stable ou Développement</value>
   </data>
@@ -882,8 +904,7 @@ Temps restant : {1}</value>
     <value>Bypass</value>
   </data>
   <data name="UpsStatus_CAL" xml:space="preserve">
-    <value>Calibrage
-</value>
+    <value>Calibrage</value>
   </data>
   <data name="UpsStatus_CHRG" xml:space="preserve">
     <value>En charge</value>
@@ -1083,6 +1104,21 @@ Temps restant : {1}</value>
   <data name="Prefs_Rules_MoveDown" xml:space="preserve">
     <value>Descendre</value>
   </data>
+  <data name="Prefs_Rules_Add_ToolTip" xml:space="preserve">
+    <value>Ajouter une nouvelle règle à la fin de la liste.</value>
+  </data>
+  <data name="Prefs_Rules_Duplicate_ToolTip" xml:space="preserve">
+    <value>Créer une copie de la règle sélectionnée.</value>
+  </data>
+  <data name="Prefs_Rules_Delete_ToolTip" xml:space="preserve">
+    <value>Supprimer la règle sélectionnée.</value>
+  </data>
+  <data name="Prefs_Rules_MoveUp_ToolTip" xml:space="preserve">
+    <value>Monter la règle sélectionnée. Les règles en haut de la liste sont évaluées en premier.</value>
+  </data>
+  <data name="Prefs_Rules_MoveDown_ToolTip" xml:space="preserve">
+    <value>Descendre la règle sélectionnée. Les règles en haut de la liste sont évaluées en premier.</value>
+  </data>
   <data name="Prefs_Rules_Delete_ConfirmTitle" xml:space="preserve">
     <value>Supprimer la règle</value>
   </data>
@@ -1103,6 +1139,9 @@ Temps restant : {1}</value>
   </data>
   <data name="Prefs_Rules_Name" xml:space="preserve">
     <value>Nom</value>
+  </data>
+  <data name="Prefs_Rules_Unnamed" xml:space="preserve">
+    <value>(règle sans nom)</value>
   </data>
   <data name="Prefs_Rules_Enabled" xml:space="preserve">
     <value>Activée</value>
@@ -1249,10 +1288,19 @@ Temps restant : {1}</value>
     <value>{0}, sur batterie</value>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>Sur batterie depuis {0} s</value>
+    <value>Sur batterie depuis {0}</value>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>Connexion perdue depuis {0} s</value>
+    <value>Connexion perdue depuis {0}</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>aucun indicateur</value>

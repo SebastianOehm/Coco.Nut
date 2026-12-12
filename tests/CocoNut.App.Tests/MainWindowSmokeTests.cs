@@ -275,4 +275,90 @@ public class MainWindowSmokeTests
     {
         public void Dispose() => action();
     }
+
+    [AvaloniaFact]
+    public void Keyboard_shortcuts_open_settings_and_history_and_exit()
+    {
+        var settingsStore = new InMemorySettingsStore();
+        var settingsService = new SettingsService(settingsStore, settingsStore.Settings);
+        var navigator = new FakeWindowNavigator();
+        var exits = 0;
+        using var vm = new MainWindowViewModel(
+            new FakeUpsMonitorEvents(),
+            new FakeShutdownEvents(),
+            settingsService,
+            navigator,
+            new FakeNotificationService(),
+            new UpdateChecker(new HttpClient()),
+            new ImmediateUiDispatcher(),
+            TimeProvider.System,
+            requestExit: () => exits++);
+        var window = new MainWindow(settingsService, requestExit: null) { DataContext = vm };
+        window.Show();
+
+        // MainWindow's OnPlatform gestures resolve for the OS the tests run on: Cmd (and Cmd+Y for History) on macOS.
+        var command = OperatingSystem.IsMacOS() ? RawInputModifiers.Meta : RawInputModifiers.Control;
+        window.KeyPressQwerty(PhysicalKey.Comma, command);
+        window.KeyPressQwerty(OperatingSystem.IsMacOS() ? PhysicalKey.Y : PhysicalKey.H, command);
+        window.KeyPressQwerty(PhysicalKey.Q, command);
+
+        Assert.Equal(1, navigator.ShowSettingsCount);
+        Assert.Equal(1, navigator.ShowHistoryCount);
+        Assert.Equal(1, exits);
+    }
+
+    [Fact]
+    public void The_macOS_shortcuts_use_the_command_key_and_match_the_menu()
+    {
+        // The macOS branch of MainWindow's OnPlatform gestures cannot run here, so read them from the XAML itself: every
+        // key binding must use Cmd on macOS and Ctrl elsewhere, and its menu item must show the same gestures.
+        var xaml = File.ReadAllText(MainWindowXamlPath());
+        const string OnPlatform = @"\{OnPlatform Default='(?<default>[^']+)', macOS='(?<mac>[^']+)'\}";
+        var bindings = System.Text.RegularExpressions.Regex.Matches(xaml, $"<KeyBinding Gesture=\"{OnPlatform}\"")
+            .Select(m => (Default: m.Groups["default"].Value, Mac: m.Groups["mac"].Value))
+            .ToList();
+        var menuGestures = System.Text.RegularExpressions.Regex.Matches(xaml, $"InputGesture=\"{OnPlatform}\"")
+            .Select(m => (Default: m.Groups["default"].Value, Mac: m.Groups["mac"].Value))
+            .ToList();
+
+        Assert.Equal(3, bindings.Count);
+        Assert.Equal(bindings.OrderBy(b => b.Default), menuGestures.OrderBy(g => g.Default));
+        foreach (var (defaultGesture, macGesture) in bindings)
+        {
+            Assert.Equal(KeyModifiers.Control, KeyGesture.Parse(defaultGesture).KeyModifiers);
+            Assert.Equal(KeyModifiers.Meta, KeyGesture.Parse(macGesture).KeyModifiers);
+        }
+    }
+
+    private static string MainWindowXamlPath()
+    {
+        for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            var path = Path.Combine(directory.FullName, "src", "CocoNut.App", "Views", "MainWindow.axaml");
+            if (File.Exists(path))
+            {
+                return path;
+            }
+        }
+
+        throw new FileNotFoundException("MainWindow.axaml not found above the test output directory.");
+    }
+
+    [AvaloniaFact]
+    public void Alt_and_the_underlined_letter_open_a_top_level_menu()
+    {
+        Strings.Culture = CultureInfo.GetCultureInfo("en");
+        using var scope = ShowWindow(DisplayStyle.Gauges, out var window, out _, out _);
+        var fileMenu = Assert.Single(window.GetLogicalDescendants().OfType<MenuItem>(), m => Equals(m.Header, Strings.Main_Menu_File));
+        Assert.False(fileMenu.IsSubMenuOpen);
+        var accessText = fileMenu.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.AccessText>().Single();
+        Assert.Equal(char.ToLowerInvariant(Strings.Main_Menu_File[Strings.Main_Menu_File.IndexOf('_') + 1]), char.ToLowerInvariant(accessText.AccessKey));
+        // Avalonia resolves access keys from the focused element, so something in the window has to have the focus.
+        window.Activate();
+        Assert.Contains(window.GetVisualDescendants().OfType<InputElement>(), e => e.Focusable && e.IsEffectivelyVisible && e.Focus());
+
+        window.KeyPress(Key.F, RawInputModifiers.Alt, PhysicalKey.F, "f");
+
+        Assert.True(fileMenu.IsSubMenuOpen);
+    }
 }

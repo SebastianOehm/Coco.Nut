@@ -146,9 +146,15 @@ public sealed partial class SettingsViewModel : ObservableObject
         ShowImportButton = OperatingSystem.IsWindows() && _latestImportFile is not null;
 
         LoadFromWorking();
+
+        // After loading, so that anything loading the fields writes back into the working copy does not count as a change.
+        _saved = _working.Clone();
     }
 
     private readonly string? _latestImportFile;
+
+    /// <summary>The settings as last loaded or saved; <see cref="HasUnsavedChanges"/> compares the working copy with it.</summary>
+    private AppSettings _saved;
 
     /// <summary>Delegate used by the "Delete log files" button to ask for confirmation; wired by whoever shows the
     /// window (it needs the window as the confirmation dialog's owner). Defaults to "never confirmed", so a caller
@@ -855,6 +861,83 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     private bool CanSaveOrApply() => !HasErrors;
 
+    /// <summary>The Connection tab has a validation problem (its header shows a marker).</summary>
+    [ObservableProperty]
+    private bool _hasConnectionErrors;
+
+    /// <summary>The Calibration tab has a validation problem.</summary>
+    [ObservableProperty]
+    private bool _hasCalibrationErrors;
+
+    /// <summary>The Shutdown options (Power) tab has a validation problem.</summary>
+    [ObservableProperty]
+    private bool _hasPowerErrors;
+
+    /// <summary>The Rules tab has a validation problem.</summary>
+    [ObservableProperty]
+    private bool _hasRulesErrors;
+
+    /// <summary>The History tab has a validation problem.</summary>
+    [ObservableProperty]
+    private bool _hasHistoryErrors;
+
+    /// <summary>
+    /// Shown next to the disabled OK/Apply buttons: why they are disabled and on which tabs the problems are, since the
+    /// tab that is open may not be one of them. <see langword="null"/> while the settings are valid.
+    /// </summary>
+    [ObservableProperty]
+    private string? _invalidSettingsText;
+
+    private void UpdateTabErrors(IReadOnlyList<SettingsValidationProblem> problems)
+    {
+        bool Any(string prefix) => problems.Any(p => p.PropertyPath.StartsWith(prefix, StringComparison.Ordinal));
+
+        HasConnectionErrors = Any("Connection.");
+        HasCalibrationErrors = Any("Calibration.");
+        HasPowerErrors = Any("Power.");
+        HasRulesErrors = Any("Actions.");
+        HasHistoryErrors = Any("History.");
+
+        if (problems.Count == 0)
+        {
+            InvalidSettingsText = null;
+            return;
+        }
+
+        var tabs = new List<string>();
+        if (HasConnectionErrors)
+        {
+            tabs.Add(Strings.Prefs_Connection_Tab);
+        }
+
+        if (HasCalibrationErrors)
+        {
+            tabs.Add(Strings.Prefs_Calibration_Tab);
+        }
+
+        if (HasPowerErrors)
+        {
+            tabs.Add(Strings.Prefs_Power_Tab);
+        }
+
+        if (HasRulesErrors)
+        {
+            tabs.Add(Strings.Prefs_Rules_Tab);
+        }
+
+        if (HasHistoryErrors)
+        {
+            tabs.Add(Strings.Prefs_History_Tab);
+        }
+
+        InvalidSettingsText = tabs.Count == 0
+            ? Strings.Prefs_InvalidSettings
+            : string.Format(
+                CultureInfo.CurrentCulture,
+                Strings.Prefs_InvalidSettings_Tabs,
+                tabs.Aggregate((names, next) => string.Format(CultureInfo.CurrentCulture, Strings.Prefs_InvalidSettings_TabJoin, names, next)));
+    }
+
     [RelayCommand(CanExecute = nameof(CanSaveOrApply))]
     private async Task SaveAsync()
     {
@@ -865,14 +948,33 @@ public sealed partial class SettingsViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanSaveOrApply))]
     private async Task ApplyAsync() => await CommitAsync().ConfigureAwait(true);
 
+    /// <summary>Whether the working copy differs from the settings as last loaded or saved (Save/Apply).</summary>
+    public bool HasUnsavedChanges => !_working.ContentEquals(_saved);
+
+    /// <summary>
+    /// Whether the window may close without saving: <see langword="true"/> right away if nothing changed, otherwise only
+    /// if the user confirms discarding the changes (through <see cref="ConfirmAsync"/>). Used by Cancel, Escape and the
+    /// window's own close button.
+    /// </summary>
+    public async Task<bool> ConfirmDiscardChangesAsync() =>
+        !HasUnsavedChanges
+        || await ConfirmAsync(Strings.Prefs_DiscardChanges_Title, Strings.Prefs_DiscardChanges_Message).ConfigureAwait(true);
+
     [RelayCommand]
-    private void Cancel() => CloseRequested?.Invoke(this, EventArgs.Empty);
+    private async Task CancelAsync()
+    {
+        if (await ConfirmDiscardChangesAsync().ConfigureAwait(true))
+        {
+            CloseRequested?.Invoke(this, EventArgs.Empty);
+        }
+    }
 
     private async Task CommitAsync()
     {
         var toSave = _working.Clone();
         _settingsService.Save(toSave);
         WasSaved = true;
+        _saved = toSave.Clone();
 
         if (IsStartWithSystemSupported)
         {
@@ -986,6 +1088,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             }
         }
 
+        UpdateTabErrors(problems);
         HasErrors = problems.Count > 0;
     }
 

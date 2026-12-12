@@ -477,6 +477,14 @@
   <data name="Prefs_Calibration_Load" xml:space="preserve">
     <value>Нагрузка ИБП</value>
   </data>
+  <data name="Prefs_Calibration_Load_MinToolTip" xml:space="preserve">
+    <value>Минимальная нагрузка ИБП в процентах.
+Число от 0 до 100.</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MaxToolTip" xml:space="preserve">
+    <value>Максимальная нагрузка ИБП в процентах.
+Число от 0 до 100.</value>
+  </data>
   <data name="Prefs_Calibration_Max" xml:space="preserve">
     <value>Максимум</value>
   </data>
@@ -726,6 +734,21 @@ IPV4 / IPV6 / доменное имя.</value>
   </data>
   <data name="Prefs_Title" xml:space="preserve">
     <value>Опции</value>
+  </data>
+  <data name="Prefs_InvalidSettings" xml:space="preserve">
+    <value>Некоторые параметры недопустимы. Исправьте их, чтобы сохранить.</value>
+  </data>
+  <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
+    <value>Исправьте отмеченные параметры, чтобы сохранить: {0}</value>
+  </data>
+  <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Title" xml:space="preserve">
+    <value>Отменить изменения?</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Message" xml:space="preserve">
+    <value>Есть несохранённые изменения. Закрыть настройки и отменить их?</value>
   </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Стабильная или отладочная версия</value>
@@ -1076,6 +1099,21 @@ IPV4 / IPV6 / доменное имя.</value>
   <data name="Prefs_Rules_MoveDown" xml:space="preserve">
     <value>Вниз</value>
   </data>
+  <data name="Prefs_Rules_Add_ToolTip" xml:space="preserve">
+    <value>Добавить новое правило в конец списка.</value>
+  </data>
+  <data name="Prefs_Rules_Duplicate_ToolTip" xml:space="preserve">
+    <value>Создать копию выбранного правила.</value>
+  </data>
+  <data name="Prefs_Rules_Delete_ToolTip" xml:space="preserve">
+    <value>Удалить выбранное правило.</value>
+  </data>
+  <data name="Prefs_Rules_MoveUp_ToolTip" xml:space="preserve">
+    <value>Переместить выбранное правило вверх. Правила выше в списке проверяются первыми.</value>
+  </data>
+  <data name="Prefs_Rules_MoveDown_ToolTip" xml:space="preserve">
+    <value>Переместить выбранное правило вниз. Правила выше в списке проверяются первыми.</value>
+  </data>
   <data name="Prefs_Rules_Delete_ConfirmTitle" xml:space="preserve">
     <value>Удаление правила</value>
   </data>
@@ -1096,6 +1134,9 @@ IPV4 / IPV6 / доменное имя.</value>
   </data>
   <data name="Prefs_Rules_Name" xml:space="preserve">
     <value>Название</value>
+  </data>
+  <data name="Prefs_Rules_Unnamed" xml:space="preserve">
+    <value>(правило без имени)</value>
   </data>
   <data name="Prefs_Rules_Enabled" xml:space="preserve">
     <value>Включено</value>
@@ -1242,10 +1283,19 @@ IPV4 / IPV6 / доменное имя.</value>
     <value>{0}, от батареи</value>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>От батареи {0} с</value>
+    <value>От батареи {0}</value>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>Связь потеряна на {0} с</value>
+    <value>Связь потеряна на {0}</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} ч</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} с</value>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>нет флагов</value>

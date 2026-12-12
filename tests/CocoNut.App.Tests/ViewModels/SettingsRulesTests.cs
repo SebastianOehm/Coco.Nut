@@ -243,6 +243,7 @@ public sealed class SettingsRulesTests : IDisposable
         Assert.True(rule.IsLevelTrigger);
         Assert.False(rule.IsValueTrigger);
         Assert.Equal(60, rule.Rule.Trigger.DurationSeconds);
+        Assert.Contains("1 min", rule.Summary, StringComparison.Ordinal);
 
         rule.SelectedTriggerKind = rule.Options.TriggerKinds.First(o => o.Value == TriggerKind.FlagsBecameInactive);
         Assert.False(rule.IsLevelTrigger);
@@ -511,5 +512,46 @@ public sealed class SettingsRulesTests : IDisposable
         var live = f.Settings.Current.Actions.Rules[0];
         Assert.Equal("hello {ups}", live.Actions[0].Message);
         Assert.True(live.Enabled);
+    }
+
+    [Fact]
+    public void HasName_is_false_for_an_empty_or_blank_name()
+    {
+        var f = Build(WithRules(Rule("A")));
+        var rule = f.ViewModel.Rules[0];
+        Assert.True(rule.HasName);
+
+        rule.Name = "   ";
+        Assert.False(rule.HasName);
+
+        rule.Name = string.Empty;
+        Assert.False(rule.HasName);
+    }
+
+    [Fact]
+    public void An_invalid_rule_marks_the_rules_tab()
+    {
+        var f = Build(WithRules(Rule("A")));
+        Assert.False(f.ViewModel.HasRulesErrors);
+
+        f.ViewModel.Rules[0].Name = string.Empty;
+
+        Assert.True(f.ViewModel.HasRulesErrors);
+        Assert.Contains(Strings.Prefs_Rules_Tab, f.ViewModel.InvalidSettingsText, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Duration_triggers_summarize_their_duration_in_minutes_and_hours()
+    {
+        var f = Build(WithRules(Rule("A")));
+        var rule = f.ViewModel.Rules[0];
+
+        rule.SelectedTriggerKind = rule.Options.TriggerKinds.First(o => o.Value == TriggerKind.ConnectionLost);
+        rule.DurationSeconds = 150;
+        Assert.Contains(string.Format(CultureInfo.CurrentCulture, Strings.Prefs_Rules_Summary_ConnectionLost, "2 min 30 s"), rule.Summary, StringComparison.Ordinal);
+
+        rule.SelectedTriggerKind = rule.Options.TriggerKinds.First(o => o.Value == TriggerKind.OnBatteryFor);
+        rule.DurationSeconds = 5400;
+        Assert.Contains(string.Format(CultureInfo.CurrentCulture, Strings.Prefs_Rules_Summary_OnBatteryFor, "1 h 30 min"), rule.Summary, StringComparison.Ordinal);
     }
 }

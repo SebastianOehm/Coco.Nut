@@ -4,6 +4,7 @@
         xmlns:vm="clr-namespace:CocoNut.App.ViewModels"
         x:Class="CocoNut.App.Views.ShutdownWindow"
         x:DataType="vm:ShutdownViewModel"
+        Icon="/Assets/coconut.ico"
         Title="{Binding TitleText}"
         Width="420" SizeToContent="Height"
         CanResize="False"

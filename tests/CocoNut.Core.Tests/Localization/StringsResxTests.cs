@@ -66,6 +66,55 @@ public sealed class StringsResxTests
         Assert.Empty(empty);
     }
 
+    /// <summary>
+    /// A stray line break at the end of a value (as the WinNUT import once left in fr-FR's "Calibrage") makes a tab
+    /// header taller than the others and leaks into every text the value is inserted into.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(CultureNames))]
+    public void CultureResx_ValuesHaveNoLeadingOrTrailingWhitespace(string culture)
+    {
+        var translated = LoadValues(CultureResxPath(culture));
+
+        var padded = translated.Where(pair => pair.Value is { } value && value != value.Trim()).Select(pair => pair.Key);
+
+        Assert.Empty(padded);
+    }
+
+    /// <summary>
+    /// Avalonia matches an access key against the Latin <c>Key</c> enum name, so a menu header like "_Файл" registers a
+    /// key that no key press can ever produce. The letter after an underscore must be A-Z.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(CultureNames))]
+    [InlineData("")]
+    public void MenuAccessKeys_AreLatinLetters(string culture)
+    {
+        var values = LoadValues(culture.Length == 0 ? NeutralResxPath : CultureResxPath(culture));
+        string[] menuKeys = ["Main_Menu_File", "Main_Menu_Connection", "Main_Menu_View", "Main_Menu_Help"];
+
+        var bad = menuKeys
+            .Where(key => values.TryGetValue(key, out var value) && value is not null && value.Contains('_', StringComparison.Ordinal))
+            .Where(key =>
+            {
+                var value = values[key]!;
+                var index = value.IndexOf('_', StringComparison.Ordinal) + 1;
+                return index >= value.Length || !char.IsAsciiLetter(value[index]);
+            });
+
+        Assert.Empty(bad);
+    }
+
+    [Fact]
+    public void NeutralResx_ValuesHaveNoLeadingOrTrailingWhitespace()
+    {
+        var neutral = LoadValues(NeutralResxPath);
+
+        var padded = neutral.Where(pair => pair.Value is { } value && value != value.Trim()).Select(pair => pair.Key);
+
+        Assert.Empty(padded);
+    }
+
     [Theory]
     [MemberData(nameof(CultureNames))]
     public void CultureResx_PlaceholdersMatchTheNeutralString(string culture)

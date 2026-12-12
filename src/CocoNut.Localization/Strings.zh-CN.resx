@@ -358,7 +358,7 @@
     <value>验证更新</value>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
-    <value>连接</value>
+    <value>连接(_C)</value>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>断开连接</value>
@@ -367,10 +367,10 @@
     <value>退出</value>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
-    <value>文件</value>
+    <value>文件(_F)</value>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
-    <value>帮助</value>
+    <value>帮助(_H)</value>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>历史记录</value>
@@ -382,7 +382,7 @@
     <value>UPS 变量</value>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
-    <value>视图</value>
+    <value>视图(_V)</value>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>未知</value>
@@ -479,6 +479,14 @@
   </data>
   <data name="Prefs_Calibration_Load" xml:space="preserve">
     <value>UPS 负载</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MinToolTip" xml:space="preserve">
+    <value>最低 UPS 负载（百分比）。
+取值：0-100 之间的数值。</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MaxToolTip" xml:space="preserve">
+    <value>最高 UPS 负载（百分比）。
+取值：0-100 之间的数值。</value>
   </data>
   <data name="Prefs_Calibration_Max" xml:space="preserve">
     <value>最高</value>
@@ -734,6 +742,21 @@
   </data>
   <data name="Prefs_Title" xml:space="preserve">
     <value>选项</value>
+  </data>
+  <data name="Prefs_InvalidSettings" xml:space="preserve">
+    <value>部分设置无效。请修正后再保存。</value>
+  </data>
+  <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
+    <value>请修正标记的设置后再保存：{0}</value>
+  </data>
+  <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
+    <value>{0}、{1}</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Title" xml:space="preserve">
+    <value>放弃更改？</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Message" xml:space="preserve">
+    <value>有未保存的更改。要关闭设置并放弃这些更改吗？</value>
   </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>稳定或开发分支</value>
@@ -1084,6 +1107,21 @@
   <data name="Prefs_Rules_MoveDown" xml:space="preserve">
     <value>下移</value>
   </data>
+  <data name="Prefs_Rules_Add_ToolTip" xml:space="preserve">
+    <value>在列表末尾添加新规则。</value>
+  </data>
+  <data name="Prefs_Rules_Duplicate_ToolTip" xml:space="preserve">
+    <value>复制所选规则。</value>
+  </data>
+  <data name="Prefs_Rules_Delete_ToolTip" xml:space="preserve">
+    <value>删除所选规则。</value>
+  </data>
+  <data name="Prefs_Rules_MoveUp_ToolTip" xml:space="preserve">
+    <value>将所选规则上移。列表中靠上的规则优先评估。</value>
+  </data>
+  <data name="Prefs_Rules_MoveDown_ToolTip" xml:space="preserve">
+    <value>将所选规则下移。列表中靠上的规则优先评估。</value>
+  </data>
   <data name="Prefs_Rules_Delete_ConfirmTitle" xml:space="preserve">
     <value>删除规则</value>
   </data>
@@ -1104,6 +1142,9 @@
   </data>
   <data name="Prefs_Rules_Name" xml:space="preserve">
     <value>名称</value>
+  </data>
+  <data name="Prefs_Rules_Unnamed" xml:space="preserve">
+    <value>（未命名规则）</value>
   </data>
   <data name="Prefs_Rules_Enabled" xml:space="preserve">
     <value>启用</value>
@@ -1250,10 +1291,19 @@
     <value>{0}，使用电池时</value>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>使用电池 {0} 秒</value>
+    <value>使用电池 {0}</value>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>连接中断 {0} 秒</value>
+    <value>连接中断 {0}</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} 秒</value>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>无标志</value>

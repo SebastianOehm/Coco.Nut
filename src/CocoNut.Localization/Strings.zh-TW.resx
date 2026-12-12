@@ -355,7 +355,7 @@
     <value>驗證更新</value>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
-    <value>連線</value>
+    <value>連線(_C)</value>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>中斷連線</value>
@@ -364,10 +364,10 @@
     <value>離開</value>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
-    <value>檔案</value>
+    <value>檔案(_F)</value>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
-    <value>說明</value>
+    <value>說明(_H)</value>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>歷史記錄</value>
@@ -379,7 +379,7 @@
     <value>UPS 變數</value>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
-    <value>檢視</value>
+    <value>檢視(_V)</value>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>未知</value>
@@ -470,6 +470,12 @@
   </data>
   <data name="Prefs_Calibration_Load" xml:space="preserve">
     <value>UPS 負載</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MinToolTip" xml:space="preserve">
+    <value>最低 UPS 負載（百分比），範圍：0-100 。</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MaxToolTip" xml:space="preserve">
+    <value>最高 UPS 負載（百分比），範圍：0-100 。</value>
   </data>
   <data name="Prefs_Calibration_Max" xml:space="preserve">
     <value>最高</value>
@@ -703,6 +709,21 @@
   </data>
   <data name="Prefs_Title" xml:space="preserve">
     <value>選項</value>
+  </data>
+  <data name="Prefs_InvalidSettings" xml:space="preserve">
+    <value>部分設定無效。請修正後再儲存。</value>
+  </data>
+  <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
+    <value>請修正標記的設定後再儲存：{0}</value>
+  </data>
+  <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
+    <value>{0}、{1}</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Title" xml:space="preserve">
+    <value>放棄變更？</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Message" xml:space="preserve">
+    <value>有未儲存的變更。要關閉設定並放棄這些變更嗎？</value>
   </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>版本</value>
@@ -1052,6 +1073,21 @@
   <data name="Prefs_Rules_MoveDown" xml:space="preserve">
     <value>下移</value>
   </data>
+  <data name="Prefs_Rules_Add_ToolTip" xml:space="preserve">
+    <value>在清單末尾新增規則。</value>
+  </data>
+  <data name="Prefs_Rules_Duplicate_ToolTip" xml:space="preserve">
+    <value>複製所選規則。</value>
+  </data>
+  <data name="Prefs_Rules_Delete_ToolTip" xml:space="preserve">
+    <value>刪除所選規則。</value>
+  </data>
+  <data name="Prefs_Rules_MoveUp_ToolTip" xml:space="preserve">
+    <value>將所選規則上移。清單中靠上的規則優先評估。</value>
+  </data>
+  <data name="Prefs_Rules_MoveDown_ToolTip" xml:space="preserve">
+    <value>將所選規則下移。清單中靠上的規則優先評估。</value>
+  </data>
   <data name="Prefs_Rules_Delete_ConfirmTitle" xml:space="preserve">
     <value>刪除規則</value>
   </data>
@@ -1072,6 +1108,9 @@
   </data>
   <data name="Prefs_Rules_Name" xml:space="preserve">
     <value>名稱</value>
+  </data>
+  <data name="Prefs_Rules_Unnamed" xml:space="preserve">
+    <value>（未命名規則）</value>
   </data>
   <data name="Prefs_Rules_Enabled" xml:space="preserve">
     <value>啟用</value>
@@ -1218,10 +1257,19 @@
     <value>{0}，使用電池時</value>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>使用電池 {0} 秒</value>
+    <value>使用電池 {0}</value>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>連線中斷 {0} 秒</value>
+    <value>連線中斷 {0}</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} 小時</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} 分鐘</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} 秒</value>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>無旗標</value>

@@ -364,7 +364,7 @@
     <value>Verbinden</value>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
-    <value>Verbindung</value>
+    <value>_Verbindung</value>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>Verbindung trennen</value>
@@ -373,10 +373,10 @@
     <value>Beenden</value>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
-    <value>Datei</value>
+    <value>_Datei</value>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
-    <value>Hilfe</value>
+    <value>_Hilfe</value>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>Verlauf</value>
@@ -391,7 +391,7 @@
     <value>USV-Variablen</value>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
-    <value>Ansicht</value>
+    <value>_Ansicht</value>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>Unbekannt</value>
@@ -488,6 +488,14 @@ Wertebereich: Numerischer Wert von 0 bis 999.</value>
   </data>
   <data name="Prefs_Calibration_Load" xml:space="preserve">
     <value>USV-Last</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MinToolTip" xml:space="preserve">
+    <value>Minimale USV-Last in Prozent.
+Wertebereich: Numerischer Wert von 0 bis 100.</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MaxToolTip" xml:space="preserve">
+    <value>Maximale USV-Last in Prozent.
+Wertebereich: Numerischer Wert von 0 bis 100.</value>
   </data>
   <data name="Prefs_Calibration_Max" xml:space="preserve">
     <value>Max</value>
@@ -747,6 +755,21 @@ Wertebereich: Numerischer Wert von 0 bis 3600.</value>
   </data>
   <data name="Prefs_Title" xml:space="preserve">
     <value>Optionen</value>
+  </data>
+  <data name="Prefs_InvalidSettings" xml:space="preserve">
+    <value>Einige Einstellungen sind ungültig. Korrigieren Sie sie, um zu speichern.</value>
+  </data>
+  <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
+    <value>Korrigieren Sie die markierten Einstellungen, um zu speichern: {0}</value>
+  </data>
+  <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Title" xml:space="preserve">
+    <value>Änderungen verwerfen?</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Message" xml:space="preserve">
+    <value>Es gibt ungespeicherte Änderungen. Einstellungen schließen und die Änderungen verwerfen?</value>
   </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Stabiler- oder Entwicklungszweig</value>
@@ -1103,6 +1126,21 @@ Verbleibende Zeit: {1}</value>
   <data name="Prefs_Rules_MoveDown" xml:space="preserve">
     <value>Nach unten</value>
   </data>
+  <data name="Prefs_Rules_Add_ToolTip" xml:space="preserve">
+    <value>Eine neue Regel am Ende der Liste hinzufügen.</value>
+  </data>
+  <data name="Prefs_Rules_Duplicate_ToolTip" xml:space="preserve">
+    <value>Eine Kopie der ausgewählten Regel erstellen.</value>
+  </data>
+  <data name="Prefs_Rules_Delete_ToolTip" xml:space="preserve">
+    <value>Die ausgewählte Regel löschen.</value>
+  </data>
+  <data name="Prefs_Rules_MoveUp_ToolTip" xml:space="preserve">
+    <value>Die ausgewählte Regel nach oben verschieben. Regeln weiter oben werden zuerst ausgewertet.</value>
+  </data>
+  <data name="Prefs_Rules_MoveDown_ToolTip" xml:space="preserve">
+    <value>Die ausgewählte Regel nach unten verschieben. Regeln weiter oben werden zuerst ausgewertet.</value>
+  </data>
   <data name="Prefs_Rules_Delete_ConfirmTitle" xml:space="preserve">
     <value>Regel löschen</value>
   </data>
@@ -1123,6 +1161,9 @@ Verbleibende Zeit: {1}</value>
   </data>
   <data name="Prefs_Rules_Name" xml:space="preserve">
     <value>Name</value>
+  </data>
+  <data name="Prefs_Rules_Unnamed" xml:space="preserve">
+    <value>(Regel ohne Namen)</value>
   </data>
   <data name="Prefs_Rules_Enabled" xml:space="preserve">
     <value>Aktiviert</value>
@@ -1269,10 +1310,19 @@ Verbleibende Zeit: {1}</value>
     <value>{0}, im Batteriebetrieb</value>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>{0} s im Batteriebetrieb</value>
+    <value>{0} im Batteriebetrieb</value>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>Verbindung {0} s verloren</value>
+    <value>Verbindung {0} verloren</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>keine Flags</value>
