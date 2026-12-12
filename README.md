@@ -41,7 +41,13 @@ is done) and the change log.
   hour up to 30 days, a searchable event list, and exports both as CSV
 - Automatic reconnection to the NUT server with backoff, so a restart of `upsd` or a network blip does not require
   restarting Coco.Nut
-- System tray icon that reflects connection and battery state, with the same icon set WinNUT used
+- System tray icon that reflects connection and battery state, with the same icon set WinNUT used; its tooltip shows
+  the battery charge and remaining runtime
+- Keyboard and screen reader support: Ctrl+, opens Settings, Ctrl+H the History window and Ctrl+Q exits (Cmd+, / Cmd+Y /
+  Cmd+Q on macOS), Alt plus the underlined letter opens a main menu, Escape closes dialogs, and every input in Settings
+  has a name a screen reader announces
+- Settings explain themselves: tabs with an invalid value are marked and the reason OK is disabled is shown next to it,
+  and closing with unsaved changes asks first
 - 7 languages: English, German, French, Russian, Ukrainian, Simplified Chinese, Traditional Chinese
 - Runs on Windows, Linux and macOS
 

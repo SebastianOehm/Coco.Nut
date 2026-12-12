@@ -60,6 +60,28 @@ Follow-ups:
 
 ## Change log
 
+### 2026-12-12 – 0.3.3: Quality of life and accessibility
+* Fixes: long event log lines wrap instead of running off the window; an emptied number field shows the value that
+  will be saved again when it loses focus (it used to look empty while the old value was kept); two French strings
+  ("Calibrage") lost a stray trailing line break.
+* Readability: error and warning text has its own light and dark theme colors (`TextBlock.error` / `.warning`); status
+  badges are filled with a check mark when active and only outlined when not, instead of differing only in opacity;
+  dark text on the yellow "on battery" badge; the shutdown window has the app icon.
+* Settings: tabs with an invalid value are marked "!" and a hint next to OK names them; the UPS load row sits in the
+  calibration min/max table; tooltips for the load fields and the rule list buttons; rule summaries show durations as
+  "5 min" or "1 h 30 min" instead of seconds; a rule without a name shows "(unnamed rule)"; Cancel, Escape and the
+  close button ask before discarding unsaved changes (`AppSettings.ContentEquals`), never on an application or OS
+  shutdown.
+* Keyboard: Escape closes dialogs; Ctrl+, / Ctrl+H / Ctrl+Q open Settings and History and exit (Cmd+, / Cmd+Y / Cmd+Q on
+  macOS, where Cmd+H hides the app); Alt access keys for the four main menus (not in ru-RU/uk-UA, since Avalonia only
+  matches Latin letters; Avalonia also needs something focused in the window for them to fire).
+* Accessibility: every input in Settings, History and UPS variables has an accessible name; calibration fields are named
+  after their row and column.
+* History: charts and events are two scrolling areas with a splitter instead of a list scrolling inside a scrolling
+  page. Tray: the tooltip adds the battery charge and runtime when connected and they fit in 63 characters.
+* Tests for each of these, including whitespace and access-key checks over all resx files; strings in all 7 languages;
+  version raised to 0.3.3.
+
 ### 2026-10-22 – 0.3.2: Manual manufacturer and model
 * When the UPS reports no manufacturer or model (nothing, an empty value or NUT's "Unknown"), the main window shows
   "Unavailable" with a pencil button; the user can enter the value in place (Enter saves, Escape cancels, an empty
