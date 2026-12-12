@@ -926,7 +926,10 @@ public sealed partial class SettingsViewModel : ObservableObject
 
         InvalidSettingsText = tabs.Count == 0
             ? Strings.Prefs_InvalidSettings
-            : string.Format(CultureInfo.CurrentCulture, Strings.Prefs_InvalidSettings_Tabs, string.Join(", ", tabs));
+            : string.Format(
+                CultureInfo.CurrentCulture,
+                Strings.Prefs_InvalidSettings_Tabs,
+                tabs.Aggregate((names, next) => string.Format(CultureInfo.CurrentCulture, Strings.Prefs_InvalidSettings_TabJoin, names, next)));
     }
 
     [RelayCommand(CanExecute = nameof(CanSaveOrApply))]

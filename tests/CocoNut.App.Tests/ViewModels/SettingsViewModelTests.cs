@@ -144,6 +144,26 @@ public sealed class SettingsViewModelTests : IDisposable
     }
 
     [Fact]
+    public void The_hint_joins_the_tab_names_with_the_language_s_separator()
+    {
+        Strings.Culture = CultureInfo.GetCultureInfo("zh-CN");
+        try
+        {
+            var f = Build();
+
+            f.ViewModel.InputVoltageMin = 250;
+            f.ViewModel.InputVoltageMax = 200;
+            f.ViewModel.Port = 0;
+
+            Assert.Contains($"{Strings.Prefs_Connection_Tab}、{Strings.Prefs_Calibration_Tab}", f.ViewModel.InvalidSettingsText, StringComparison.Ordinal);
+        }
+        finally
+        {
+            Strings.Culture = CultureInfo.GetCultureInfo("en");
+        }
+    }
+
+    [Fact]
     public void Fixing_the_errors_clears_the_tab_marks_and_the_hint()
     {
         var f = Build();
