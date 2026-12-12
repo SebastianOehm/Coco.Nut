@@ -744,6 +744,12 @@ IPV4 / IPV6 / доменное имя.</value>
   <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
     <value>{0}, {1}</value>
   </data>
+  <data name="Prefs_DiscardChanges_Title" xml:space="preserve">
+    <value>Отменить изменения?</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Message" xml:space="preserve">
+    <value>Есть несохранённые изменения. Закрыть настройки и отменить их?</value>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Стабильная или отладочная версия</value>
   </data>

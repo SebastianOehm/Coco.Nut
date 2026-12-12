@@ -732,3 +732,15 @@ Prefs_InvalidSettings_TabJoin,ru-RU,"{0}, {1}"
 Prefs_InvalidSettings_TabJoin,uk-UA,"{0}, {1}"
 Prefs_InvalidSettings_TabJoin,zh-CN,{0}、{1}
 Prefs_InvalidSettings_TabJoin,zh-TW,{0}、{1}
+Prefs_DiscardChanges_Title,de-DE,Änderungen verwerfen?
+Prefs_DiscardChanges_Title,fr-FR,Abandonner les modifications ?
+Prefs_DiscardChanges_Title,ru-RU,Отменить изменения?
+Prefs_DiscardChanges_Title,uk-UA,Скасувати зміни?
+Prefs_DiscardChanges_Title,zh-CN,放弃更改？
+Prefs_DiscardChanges_Title,zh-TW,放棄變更？
+Prefs_DiscardChanges_Message,de-DE,Es gibt ungespeicherte Änderungen. Einstellungen schließen und die Änderungen verwerfen?
+Prefs_DiscardChanges_Message,fr-FR,Certaines modifications ne sont pas enregistrées. Fermer les paramètres et les abandonner ?
+Prefs_DiscardChanges_Message,ru-RU,Есть несохранённые изменения. Закрыть настройки и отменить их?
+Prefs_DiscardChanges_Message,uk-UA,Є незбережені зміни. Закрити налаштування та скасувати їх?
+Prefs_DiscardChanges_Message,zh-CN,有未保存的更改。要关闭设置并放弃这些更改吗？
+Prefs_DiscardChanges_Message,zh-TW,有未儲存的變更。要關閉設定並放棄這些變更嗎？

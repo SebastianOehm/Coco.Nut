@@ -752,6 +752,12 @@
   <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
     <value>{0}、{1}</value>
   </data>
+  <data name="Prefs_DiscardChanges_Title" xml:space="preserve">
+    <value>放弃更改？</value>
+  </data>
+  <data name="Prefs_DiscardChanges_Message" xml:space="preserve">
+    <value>有未保存的更改。要关闭设置并放弃这些更改吗？</value>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>稳定或开发分支</value>
   </data>

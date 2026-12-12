@@ -1035,6 +1035,14 @@ Accepted value: numeric value from 0 to 3600.</value>
     <value>{0}, {1}</value>
     <comment>Settings window: joins two tab names in the list of Prefs_InvalidSettings_Tabs; applied repeatedly for more than two. {0} = the names so far, {1} = the next name. Use the language's list separator (Chinese: 、).</comment>
   </data>
+  <data name="Prefs_DiscardChanges_Title" xml:space="preserve">
+    <value>Discard changes?</value>
+    <comment>Settings window: title of the confirmation asked before Cancel, Escape or the close button discards unsaved changes.</comment>
+  </data>
+  <data name="Prefs_DiscardChanges_Message" xml:space="preserve">
+    <value>You have unsaved changes. Close the settings and discard them?</value>
+    <comment>Settings window: message of that confirmation; answered with Yes (discard and close) or No (keep editing).</comment>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Update channel</value>
     <comment>Settings &gt; Update: label for the update channel selector.</comment>
