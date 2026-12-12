@@ -146,9 +146,15 @@ public sealed partial class SettingsViewModel : ObservableObject
         ShowImportButton = OperatingSystem.IsWindows() && _latestImportFile is not null;
 
         LoadFromWorking();
+
+        // After loading, so that the load's own normalization (e.g. an empty user name becoming null) is not a change.
+        _saved = _working.Clone();
     }
 
     private readonly string? _latestImportFile;
+
+    /// <summary>The settings as last loaded or saved; <see cref="HasUnsavedChanges"/> compares the working copy with it.</summary>
+    private AppSettings _saved;
 
     /// <summary>Delegate used by the "Delete log files" button to ask for confirmation; wired by whoever shows the
     /// window (it needs the window as the confirmation dialog's owner). Defaults to "never confirmed", so a caller
@@ -942,14 +948,33 @@ public sealed partial class SettingsViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanSaveOrApply))]
     private async Task ApplyAsync() => await CommitAsync().ConfigureAwait(true);
 
+    /// <summary>Whether the working copy differs from the settings as last loaded or saved (Save/Apply).</summary>
+    public bool HasUnsavedChanges => !_working.ContentEquals(_saved);
+
+    /// <summary>
+    /// Whether the window may close without saving: <see langword="true"/> right away if nothing changed, otherwise only
+    /// if the user confirms discarding the changes (through <see cref="ConfirmAsync"/>). Used by Cancel, Escape and the
+    /// window's own close button.
+    /// </summary>
+    public async Task<bool> ConfirmDiscardChangesAsync() =>
+        !HasUnsavedChanges
+        || await ConfirmAsync(Strings.Prefs_DiscardChanges_Title, Strings.Prefs_DiscardChanges_Message).ConfigureAwait(true);
+
     [RelayCommand]
-    private void Cancel() => CloseRequested?.Invoke(this, EventArgs.Empty);
+    private async Task CancelAsync()
+    {
+        if (await ConfirmDiscardChangesAsync().ConfigureAwait(true))
+        {
+            CloseRequested?.Invoke(this, EventArgs.Empty);
+        }
+    }
 
     private async Task CommitAsync()
     {
         var toSave = _working.Clone();
         _settingsService.Save(toSave);
         WasSaved = true;
+        _saved = toSave.Clone();
 
         if (IsStartWithSystemSupported)
         {

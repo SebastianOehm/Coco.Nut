@@ -439,18 +439,77 @@ public sealed class SettingsViewModelTests : IDisposable
     }
 
     [Fact]
-    public void Cancel_does_not_save()
+    public async Task Cancel_does_not_save()
     {
         var f = Build();
         var closed = false;
         f.ViewModel.CloseRequested += (_, _) => closed = true;
+        f.ViewModel.ConfirmAsync = (_, _) => Task.FromResult(true);
 
         f.ViewModel.Host = "should-not-be-saved";
-        f.ViewModel.CancelCommand.Execute(null);
+        await f.ViewModel.CancelCommand.ExecuteAsync(null);
 
         Assert.True(closed);
         Assert.NotEqual("should-not-be-saved", f.Settings.Current.Connection.Host);
         Assert.Equal(0, f.Store.SaveCount);
+    }
+
+    [Fact]
+    public async Task Cancel_without_changes_closes_without_asking()
+    {
+        var f = Build();
+        var closed = false;
+        var asked = 0;
+        f.ViewModel.CloseRequested += (_, _) => closed = true;
+        f.ViewModel.ConfirmAsync = (_, _) => { asked++; return Task.FromResult(false); };
+
+        Assert.False(f.ViewModel.HasUnsavedChanges);
+        await f.ViewModel.CancelCommand.ExecuteAsync(null);
+
+        Assert.True(closed);
+        Assert.Equal(0, asked);
+    }
+
+    [Fact]
+    public async Task Cancel_with_changes_asks_and_keeps_the_window_open_when_declined()
+    {
+        var f = Build();
+        var closed = false;
+        string? askedTitle = null;
+        f.ViewModel.CloseRequested += (_, _) => closed = true;
+        f.ViewModel.ConfirmAsync = (title, _) => { askedTitle = title; return Task.FromResult(false); };
+
+        f.ViewModel.Host = "edited";
+        await f.ViewModel.CancelCommand.ExecuteAsync(null);
+
+        Assert.Equal(Strings.Prefs_DiscardChanges_Title, askedTitle);
+        Assert.False(closed);
+        Assert.Equal("edited", f.ViewModel.Host);
+        Assert.True(f.ViewModel.HasUnsavedChanges);
+    }
+
+    [Fact]
+    public void A_value_changed_back_is_not_an_unsaved_change()
+    {
+        var f = Build();
+        var original = f.ViewModel.Host;
+
+        f.ViewModel.Host = "edited";
+        Assert.True(f.ViewModel.HasUnsavedChanges);
+
+        f.ViewModel.Host = original;
+        Assert.False(f.ViewModel.HasUnsavedChanges);
+    }
+
+    [Fact]
+    public async Task Apply_leaves_no_unsaved_changes()
+    {
+        var f = Build();
+
+        f.ViewModel.Host = "applied";
+        await f.ViewModel.ApplyCommand.ExecuteAsync(null);
+
+        Assert.False(f.ViewModel.HasUnsavedChanges);
     }
 
     [Fact]
