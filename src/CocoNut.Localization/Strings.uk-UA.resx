@@ -358,7 +358,7 @@
     <value>Перевіряти оновлення</value>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
-    <value>_З'єднання</value>
+    <value>З'єднання</value>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>Відключитись</value>
@@ -367,10 +367,10 @@
     <value>Вихід</value>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
-    <value>_Файл</value>
+    <value>Файл</value>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
-    <value>_Допомога</value>
+    <value>Допомога</value>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>Історія</value>
@@ -382,7 +382,7 @@
     <value>Змінні ДБЖ</value>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
-    <value>_Вигляд</value>
+    <value>Вигляд</value>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>Невідомо</value>

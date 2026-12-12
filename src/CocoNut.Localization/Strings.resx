@@ -509,7 +509,7 @@ along with this program. If not, see https://www.gnu.org/licenses/.</value>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
     <value>_Connection</value>
-    <comment>Main window menu bar: 'Connection' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters.</comment>
+    <comment>Main window menu bar: 'Connection' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters. Avalonia only matches Latin letters (A-Z): in another script, leave the underscore out or add a Latin one in parentheses, as zh-CN does ("文件(_F)").</comment>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>Disconnect</value>
@@ -521,11 +521,11 @@ along with this program. If not, see https://www.gnu.org/licenses/.</value>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
     <value>_File</value>
-    <comment>Main window menu bar: 'File' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters.</comment>
+    <comment>Main window menu bar: 'File' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters. Avalonia only matches Latin letters (A-Z): in another script, leave the underscore out or add a Latin one in parentheses, as zh-CN does ("文件(_F)").</comment>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
     <value>_Help</value>
-    <comment>Main window menu bar: 'Help' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters.</comment>
+    <comment>Main window menu bar: 'Help' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters. Avalonia only matches Latin letters (A-Z): in another script, leave the underscore out or add a Latin one in parentheses, as zh-CN does ("文件(_F)").</comment>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>History</value>
@@ -545,7 +545,7 @@ along with this program. If not, see https://www.gnu.org/licenses/.</value>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
     <value>_View</value>
-    <comment>Main window menu bar: 'View' top-level menu (choice between the gauge and the digital display). The underscore marks the Alt access key; the four top-level menus need different letters.</comment>
+    <comment>Main window menu bar: 'View' top-level menu (choice between the gauge and the digital display). The underscore marks the Alt access key; the four top-level menus need different letters. Avalonia only matches Latin letters (A-Z): in another script, leave the underscore out or add a Latin one in parentheses, as zh-CN does ("文件(_F)").</comment>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>Unknown</value>

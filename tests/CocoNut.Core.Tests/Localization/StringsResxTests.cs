@@ -81,6 +81,30 @@ public sealed class StringsResxTests
         Assert.Empty(padded);
     }
 
+    /// <summary>
+    /// Avalonia matches an access key against the Latin <c>Key</c> enum name, so a menu header like "_Файл" registers a
+    /// key that no key press can ever produce. The letter after an underscore must be A-Z.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(CultureNames))]
+    [InlineData("")]
+    public void MenuAccessKeys_AreLatinLetters(string culture)
+    {
+        var values = LoadValues(culture.Length == 0 ? NeutralResxPath : CultureResxPath(culture));
+        string[] menuKeys = ["Main_Menu_File", "Main_Menu_Connection", "Main_Menu_View", "Main_Menu_Help"];
+
+        var bad = menuKeys
+            .Where(key => values.TryGetValue(key, out var value) && value is not null && value.Contains('_', StringComparison.Ordinal))
+            .Where(key =>
+            {
+                var value = values[key]!;
+                var index = value.IndexOf('_', StringComparison.Ordinal) + 1;
+                return index >= value.Length || !char.IsAsciiLetter(value[index]);
+            });
+
+        Assert.Empty(bad);
+    }
+
     [Fact]
     public void NeutralResx_ValuesHaveNoLeadingOrTrailingWhitespace()
     {
