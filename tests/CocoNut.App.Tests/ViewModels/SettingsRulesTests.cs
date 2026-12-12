@@ -539,4 +539,19 @@ public sealed class SettingsRulesTests : IDisposable
         Assert.True(f.ViewModel.HasRulesErrors);
         Assert.Contains(Strings.Prefs_Rules_Tab, f.ViewModel.InvalidSettingsText, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void Duration_triggers_summarize_their_duration_in_minutes_and_hours()
+    {
+        var f = Build(WithRules(Rule("A")));
+        var rule = f.ViewModel.Rules[0];
+
+        rule.SelectedTriggerKind = rule.Options.TriggerKinds.First(o => o.Value == TriggerKind.ConnectionLost);
+        rule.DurationSeconds = 150;
+        Assert.Contains(string.Format(CultureInfo.CurrentCulture, Strings.Prefs_Rules_Summary_ConnectionLost, "2 min 30 s"), rule.Summary, StringComparison.Ordinal);
+
+        rule.SelectedTriggerKind = rule.Options.TriggerKinds.First(o => o.Value == TriggerKind.OnBatteryFor);
+        rule.DurationSeconds = 5400;
+        Assert.Contains(string.Format(CultureInfo.CurrentCulture, Strings.Prefs_Rules_Summary_OnBatteryFor, "1 h 30 min"), rule.Summary, StringComparison.Ordinal);
+    }
 }

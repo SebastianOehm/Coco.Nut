@@ -53,6 +53,34 @@ public class TrayIconControllerTooltipTests
     }
 
     [Fact]
+    public void A_battery_text_that_fits_exactly_is_kept()
+    {
+        // "x…x – Connected – 92%, 0:48:00" with the name padded to exactly MaxTooltipLength characters.
+        const string Tail = " – Connected – 92%, 0:48:00";
+        var name = new string('x', TrayIconController.MaxTooltipLength - Tail.Length);
+
+        var tooltip = TrayIconController.BuildTooltip(name, "Connected", "92%, 0:48:00");
+
+        Assert.Equal(TrayIconController.MaxTooltipLength, tooltip.Length);
+        Assert.EndsWith("0:48:00", tooltip, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void A_fractional_charge_keeps_one_decimal()
+    {
+        var previous = CultureInfo.CurrentCulture;
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
+        try
+        {
+            Assert.Equal("92.5%", TrayIconController.BuildBatteryText(Reading(charge: 92.5)));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previous;
+        }
+    }
+
+    [Fact]
     public void The_battery_text_has_the_charge_and_the_runtime()
     {
         var reading = Reading(charge: 92, runtime: TimeSpan.FromMinutes(48));

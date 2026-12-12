@@ -144,6 +144,24 @@ public sealed class SettingsViewModelTests : IDisposable
     }
 
     [Fact]
+    public void Shutdown_and_history_errors_mark_their_tabs()
+    {
+        var f = Build();
+
+        f.ViewModel.BatteryChargeFloor = 150;
+        f.ViewModel.HistoryRetentionDays = 0;
+
+        Assert.False(f.ViewModel.HasConnectionErrors);
+        Assert.False(f.ViewModel.HasCalibrationErrors);
+        Assert.True(f.ViewModel.HasPowerErrors);
+        Assert.False(f.ViewModel.HasRulesErrors);
+        Assert.True(f.ViewModel.HasHistoryErrors);
+        Assert.Equal(
+            string.Format(CultureInfo.CurrentCulture, Strings.Prefs_InvalidSettings_Tabs, $"{Strings.Prefs_Power_Tab}, {Strings.Prefs_History_Tab}"),
+            f.ViewModel.InvalidSettingsText);
+    }
+
+    [Fact]
     public void The_hint_joins_the_tab_names_with_the_language_s_separator()
     {
         Strings.Culture = CultureInfo.GetCultureInfo("zh-CN");
