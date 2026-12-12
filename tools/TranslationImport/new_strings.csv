@@ -726,3 +726,9 @@ Main_Menu_Help,de-DE,_Hilfe
 Main_Menu_Help,fr-FR,Ai_de
 Main_Menu_Help,zh-CN,帮助(_H)
 Main_Menu_Help,zh-TW,說明(_H)
+Prefs_InvalidSettings_TabJoin,de-DE,"{0}, {1}"
+Prefs_InvalidSettings_TabJoin,fr-FR,"{0}, {1}"
+Prefs_InvalidSettings_TabJoin,ru-RU,"{0}, {1}"
+Prefs_InvalidSettings_TabJoin,uk-UA,"{0}, {1}"
+Prefs_InvalidSettings_TabJoin,zh-CN,{0}、{1}
+Prefs_InvalidSettings_TabJoin,zh-TW,{0}、{1}

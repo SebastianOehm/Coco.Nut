@@ -747,6 +747,9 @@ IPV4 / IPV6 / доменне ім'я.</value>
   <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
     <value>Виправте позначені параметри, щоб зберегти: {0}</value>
   </data>
+  <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Стабільна чи налагоджувальна версія</value>
   </data>

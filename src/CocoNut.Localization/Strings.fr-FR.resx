@@ -746,6 +746,9 @@ Valeur acceptée: valeur numérique de 0 à 3600.</value>
   <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
     <value>Corrigez les paramètres signalés pour enregistrer : {0}</value>
   </data>
+  <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Branche Stable ou Développement</value>
   </data>

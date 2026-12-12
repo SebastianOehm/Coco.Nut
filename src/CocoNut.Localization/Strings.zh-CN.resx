@@ -749,6 +749,9 @@
   <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
     <value>请修正标记的设置后再保存：{0}</value>
   </data>
+  <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
+    <value>{0}、{1}</value>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>稳定或开发分支</value>
   </data>

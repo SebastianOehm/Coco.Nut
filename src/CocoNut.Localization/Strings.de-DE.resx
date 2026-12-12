@@ -762,6 +762,9 @@ Wertebereich: Numerischer Wert von 0 bis 3600.</value>
   <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
     <value>Korrigieren Sie die markierten Einstellungen, um zu speichern: {0}</value>
   </data>
+  <data name="Prefs_InvalidSettings_TabJoin" xml:space="preserve">
+    <value>{0}, {1}</value>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Stabiler- oder Entwicklungszweig</value>
   </data>
