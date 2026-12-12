@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+using CocoNut.App.Services;
 using CocoNut.Core.Actions;
 using CocoNut.Core.Settings;
 using CocoNut.Core.Ups;
@@ -331,10 +332,10 @@ public sealed partial class RuleViewModel : ObservableObject
                 return trigger.OnBatteryOnly ? string.Format(culture, Strings.Prefs_Rules_Summary_OnBatteryOnly, text) : text;
 
             case TriggerKind.OnBatteryFor:
-                return string.Format(culture, Strings.Prefs_Rules_Summary_OnBatteryFor, trigger.DurationSeconds);
+                return string.Format(culture, Strings.Prefs_Rules_Summary_OnBatteryFor, RuntimeFormatter.FormatDuration(TimeSpan.FromSeconds(trigger.DurationSeconds)));
 
             default:
-                return string.Format(culture, Strings.Prefs_Rules_Summary_ConnectionLost, trigger.DurationSeconds);
+                return string.Format(culture, Strings.Prefs_Rules_Summary_ConnectionLost, RuntimeFormatter.FormatDuration(TimeSpan.FromSeconds(trigger.DurationSeconds)));
         }
     }
 

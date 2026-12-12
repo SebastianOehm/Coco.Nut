@@ -243,6 +243,7 @@ public sealed class SettingsRulesTests : IDisposable
         Assert.True(rule.IsLevelTrigger);
         Assert.False(rule.IsValueTrigger);
         Assert.Equal(60, rule.Rule.Trigger.DurationSeconds);
+        Assert.Contains("1 min", rule.Summary, StringComparison.Ordinal);
 
         rule.SelectedTriggerKind = rule.Options.TriggerKinds.First(o => o.Value == TriggerKind.FlagsBecameInactive);
         Assert.False(rule.IsLevelTrigger);
