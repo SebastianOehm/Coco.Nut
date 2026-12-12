@@ -145,7 +145,8 @@
                 </Border>
                 <Border Background="#F9A825" CornerRadius="4" Padding="6,2" Margin="0,0,4,4"
                         Opacity="{Binding IndicatorOnBattery, Converter={x:Static conv:BoolToOpacityConverter.Instance}}">
-                  <TextBlock Text="{x:Static loc:Strings.Main_Flag_OnBattery}" Foreground="White" FontSize="11" />
+                  <!-- Dark text: white on this yellow is only about 2:1 contrast. -->
+                  <TextBlock Text="{x:Static loc:Strings.Main_Flag_OnBattery}" Foreground="#1F1F1F" FontSize="11" />
                 </Border>
                 <Border Background="#D32F2F" CornerRadius="4" Padding="6,2" Margin="0,0,4,4"
                         Opacity="{Binding IndicatorLowBattery, Converter={x:Static conv:BoolToOpacityConverter.Instance}}">
