@@ -68,7 +68,7 @@
       <TabItem Header="{x:Static loc:Strings.Prefs_Calibration_Tab}">
         <ScrollViewer>
           <StackPanel Spacing="10" Margin="4">
-            <Grid ColumnDefinitions="140,110,110" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="10">
+            <Grid ColumnDefinitions="140,110,110" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="10">
               <TextBlock Grid.Row="0" Grid.Column="1" Text="{x:Static loc:Strings.Prefs_Calibration_Min}" HorizontalAlignment="Center" />
               <TextBlock Grid.Row="0" Grid.Column="2" Text="{x:Static loc:Strings.Prefs_Calibration_Max}" HorizontalAlignment="Center" />
 
@@ -95,12 +95,19 @@
                              ToolTip.Tip="{x:Static loc:Strings.Prefs_Calibration_BatteryVoltage_MinToolTip}" />
               <NumericUpDown Grid.Row="4" Grid.Column="2" Value="{Binding BatteryVoltageMax}" Minimum="0" Maximum="100" FormatString="0"
                              ToolTip.Tip="{x:Static loc:Strings.Prefs_Calibration_BatteryVoltage_MaxToolTip}" />
+
+              <TextBlock Grid.Row="5" Grid.Column="0" Text="{x:Static loc:Strings.Prefs_Calibration_Load}" VerticalAlignment="Center" />
+              <NumericUpDown Grid.Row="5" Grid.Column="1" Value="{Binding LoadMin}" Minimum="0" Maximum="100" FormatString="0"
+                             ToolTip.Tip="{x:Static loc:Strings.Prefs_Calibration_Load_MinToolTip}" />
+              <NumericUpDown Grid.Row="5" Grid.Column="2" Value="{Binding LoadMax}" Minimum="0" Maximum="100" FormatString="0"
+                             ToolTip.Tip="{x:Static loc:Strings.Prefs_Calibration_Load_MaxToolTip}" />
             </Grid>
 
             <TextBlock Text="{Binding InputVoltageRangeError}" Classes="error" FontSize="11" IsVisible="{Binding InputVoltageRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             <TextBlock Text="{Binding OutputVoltageRangeError}" Classes="error" FontSize="11" IsVisible="{Binding OutputVoltageRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             <TextBlock Text="{Binding InputFrequencyRangeError}" Classes="error" FontSize="11" IsVisible="{Binding InputFrequencyRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             <TextBlock Text="{Binding BatteryVoltageRangeError}" Classes="error" FontSize="11" IsVisible="{Binding BatteryVoltageRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+            <TextBlock Text="{Binding LoadRangeError}" Classes="error" FontSize="11" IsVisible="{Binding LoadRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
 
             <StackPanel Spacing="2">
               <TextBlock Text="{x:Static loc:Strings.Prefs_Calibration_FrequencySupply}" />
@@ -108,12 +115,6 @@
                         ToolTip.Tip="{x:Static loc:Strings.Prefs_Calibration_FrequencySupply_ToolTip}" />
             </StackPanel>
 
-            <Grid ColumnDefinitions="140,110,110" ColumnSpacing="10">
-              <TextBlock Grid.Column="0" Text="{x:Static loc:Strings.Prefs_Calibration_Load}" VerticalAlignment="Center" />
-              <NumericUpDown Grid.Column="1" Value="{Binding LoadMin}" Minimum="0" Maximum="100" FormatString="0" />
-              <NumericUpDown Grid.Column="2" Value="{Binding LoadMax}" Minimum="0" Maximum="100" FormatString="0" />
-            </Grid>
-            <TextBlock Text="{Binding LoadRangeError}" Classes="error" FontSize="11" IsVisible="{Binding LoadRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
           </StackPanel>
         </ScrollViewer>
       </TabItem>
@@ -201,17 +202,23 @@
                         <TextBlock Text="{Binding Summary}" FontSize="11" Opacity="0.7" TextTrimming="CharacterEllipsis" />
                       </StackPanel>
                       <TextBlock Grid.Column="2" Text="!" Classes="error" FontWeight="Bold" VerticalAlignment="Center"
-                                 IsVisible="{Binding HasProblems}" ToolTip.Tip="{x:Static loc:Strings.Prefs_Rules_Invalid}" />
+                                 IsVisible="{Binding HasProblems}" ToolTip.Tip="{x:Static loc:Strings.Prefs_Rules_Invalid}"
+                                 AutomationProperties.Name="{x:Static loc:Strings.Prefs_Rules_Invalid}" />
                     </Grid>
                   </DataTemplate>
                 </ListBox.ItemTemplate>
               </ListBox>
               <StackPanel Grid.Column="1" Spacing="4" Width="110">
-                <Button Content="{x:Static loc:Strings.Prefs_Rules_Add}" Command="{Binding AddRuleCommand}" HorizontalAlignment="Stretch" />
-                <Button Content="{x:Static loc:Strings.Prefs_Rules_Duplicate}" Command="{Binding DuplicateRuleCommand}" HorizontalAlignment="Stretch" />
-                <Button Content="{x:Static loc:Strings.Prefs_Rules_Delete}" Command="{Binding DeleteRuleCommand}" HorizontalAlignment="Stretch" />
-                <Button Content="{x:Static loc:Strings.Prefs_Rules_MoveUp}" Command="{Binding MoveRuleUpCommand}" HorizontalAlignment="Stretch" />
-                <Button Content="{x:Static loc:Strings.Prefs_Rules_MoveDown}" Command="{Binding MoveRuleDownCommand}" HorizontalAlignment="Stretch" />
+                <Button Content="{x:Static loc:Strings.Prefs_Rules_Add}" Command="{Binding AddRuleCommand}" HorizontalAlignment="Stretch"
+                        ToolTip.Tip="{x:Static loc:Strings.Prefs_Rules_Add_ToolTip}" />
+                <Button Content="{x:Static loc:Strings.Prefs_Rules_Duplicate}" Command="{Binding DuplicateRuleCommand}" HorizontalAlignment="Stretch"
+                        ToolTip.Tip="{x:Static loc:Strings.Prefs_Rules_Duplicate_ToolTip}" />
+                <Button Content="{x:Static loc:Strings.Prefs_Rules_Delete}" Command="{Binding DeleteRuleCommand}" HorizontalAlignment="Stretch"
+                        ToolTip.Tip="{x:Static loc:Strings.Prefs_Rules_Delete_ToolTip}" />
+                <Button Content="{x:Static loc:Strings.Prefs_Rules_MoveUp}" Command="{Binding MoveRuleUpCommand}" HorizontalAlignment="Stretch"
+                        ToolTip.Tip="{x:Static loc:Strings.Prefs_Rules_MoveUp_ToolTip}" />
+                <Button Content="{x:Static loc:Strings.Prefs_Rules_MoveDown}" Command="{Binding MoveRuleDownCommand}" HorizontalAlignment="Stretch"
+                        ToolTip.Tip="{x:Static loc:Strings.Prefs_Rules_MoveDown_ToolTip}" />
               </StackPanel>
             </Grid>
             <TextBlock Text="{x:Static loc:Strings.Prefs_Rules_Empty}" Opacity="0.7" IsVisible="{Binding !HasRules}" />
