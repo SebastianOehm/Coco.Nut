@@ -1,5 +1,6 @@
 using System.Globalization;
 using CocoNut.App.Services;
+using CocoNut.Core.Ups;
 using CocoNut.Localization;
 
 namespace CocoNut.App.Tests.Services;
@@ -32,4 +33,37 @@ public class TrayIconControllerTooltipTests
     {
         Assert.Equal(63, TrayIconController.MaxTooltipLength);
     }
+
+    [Fact]
+    public void The_battery_text_is_appended_when_there_is_one()
+    {
+        var tooltip = TrayIconController.BuildTooltip("ups", "Connected", "92%, 0:48:00");
+
+        Assert.Equal("ups – Connected – 92%, 0:48:00", tooltip);
+    }
+
+    [Fact]
+    public void The_battery_text_has_the_charge_and_the_runtime()
+    {
+        var reading = Reading(charge: 92, runtime: TimeSpan.FromMinutes(48));
+
+        Assert.Equal("92%, 0:48:00", TrayIconController.BuildBatteryText(reading));
+    }
+
+    [Fact]
+    public void The_battery_text_has_only_what_the_ups_reports()
+    {
+        Assert.Equal("80%", TrayIconController.BuildBatteryText(Reading(charge: 80)));
+        Assert.Equal("0:05:00", TrayIconController.BuildBatteryText(Reading(runtime: TimeSpan.FromMinutes(5))));
+        Assert.Null(TrayIconController.BuildBatteryText(Reading()));
+        Assert.Null(TrayIconController.BuildBatteryText(null));
+    }
+
+    private static UpsReading Reading(double? charge = null, TimeSpan? runtime = null) => new()
+    {
+        Timestamp = DateTimeOffset.UnixEpoch,
+        Status = UpsStatus.OL,
+        BatteryCharge = charge,
+        BatteryRuntime = runtime,
+    };
 }

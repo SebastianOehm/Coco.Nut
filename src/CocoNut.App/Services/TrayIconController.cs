@@ -105,16 +105,43 @@ public sealed class TrayIconController : IDisposable
 
         var statusText = ConnectionStatusTextBuilder.Build(state, null);
         var upsName = _settingsService.Current.Connection.UpsName;
-        _trayIcon.ToolTipText = BuildTooltip(upsName, statusText);
+        var batteryText = state == MonitorState.Connected ? BuildBatteryText(reading) : null;
+        _trayIcon.ToolTipText = BuildTooltip(upsName, statusText, batteryText);
     }
 
     /// <summary>
-    /// Formats <see cref="Strings.Tray_Tooltip"/> from <paramref name="upsName"/>/<paramref name="statusText"/>
-    /// and truncates it to <see cref="MaxTooltipLength"/> characters if needed.
+    /// The battery part of the tooltip: the charge and the remaining runtime, formatted as in the main window (e.g.
+    /// "92%, 0:48:00"), whichever of the two the UPS reports; <see langword="null"/> if it reports neither.
     /// </summary>
-    public static string BuildTooltip(string upsName, string statusText)
+    public static string? BuildBatteryText(UpsReading? reading)
+    {
+        var parts = new List<string>(2);
+        if (reading?.BatteryCharge is { } charge)
+        {
+            parts.Add(string.Format(CultureInfo.CurrentCulture, "{0:0.#}%", charge));
+        }
+
+        if (reading?.BatteryRuntime is { } runtime)
+        {
+            parts.Add(RuntimeFormatter.FormatHms(runtime));
+        }
+
+        return parts.Count == 0 ? null : string.Join(", ", parts);
+    }
+
+    /// <summary>
+    /// Formats <see cref="Strings.Tray_Tooltip"/> from <paramref name="upsName"/>/<paramref name="statusText"/>, appends
+    /// <paramref name="batteryText"/> (see <see cref="BuildBatteryText"/>) when there is one, so the charge can be read
+    /// without opening the window, and truncates the result to <see cref="MaxTooltipLength"/> characters if needed.
+    /// </summary>
+    public static string BuildTooltip(string upsName, string statusText, string? batteryText = null)
     {
         var tooltip = string.Format(CultureInfo.CurrentCulture, Strings.Tray_Tooltip, upsName, statusText);
+        if (!string.IsNullOrEmpty(batteryText))
+        {
+            tooltip = $"{tooltip} – {batteryText}";
+        }
+
         return tooltip.Length <= MaxTooltipLength ? tooltip : tooltip[..MaxTooltipLength];
     }
 
