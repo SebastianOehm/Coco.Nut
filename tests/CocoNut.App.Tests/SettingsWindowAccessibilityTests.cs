@@ -17,25 +17,48 @@ public class SettingsWindowAccessibilityTests
     public void Every_input_on_every_tab_has_an_accessible_name()
     {
         var vm = SettingsWindowRulesTests.CreateViewModel(SettingsWindowRulesTests.SettingsWithSampleRules());
-        vm.SelectedRule = vm.Rules[0];
         var window = new SettingsWindow { DataContext = vm };
         window.Show();
         var tabs = window.GetVisualDescendants().OfType<TabControl>().First();
 
         var unnamed = new List<string>();
+        var checkedInputs = new HashSet<Control>();
+        void Check(string where)
+        {
+            window.UpdateLayout();
+            foreach (var input in window.GetVisualDescendants()
+                         .OfType<Control>()
+                         .Where(c => c is TextBox or NumericUpDown or ComboBox && c.TemplatedParent is null && c.IsEffectivelyVisible))
+            {
+                checkedInputs.Add(input);
+                if (string.IsNullOrWhiteSpace(AutomationProperties.GetName(input)))
+                {
+                    unnamed.Add($"{where}: {input.GetType().Name}");
+                }
+            }
+        }
+
         for (var i = 0; i < tabs.ItemCount; i++)
         {
             tabs.SelectedIndex = i;
-            window.UpdateLayout();
-            unnamed.AddRange(
-                window.GetVisualDescendants()
-                    .OfType<Control>()
-                    .Where(c => c is TextBox or NumericUpDown or ComboBox && c.TemplatedParent is null && c.IsEffectivelyVisible)
-                    .Where(c => string.IsNullOrWhiteSpace(AutomationProperties.GetName(c)))
-                    .Select(c => $"tab {i}: {c.GetType().Name}"));
+            if (i == SettingsWindowRulesTests.RulesTabIndex)
+            {
+                // The rule editor shows different fields per trigger and action kind; the sample rules cover every kind.
+                foreach (var rule in vm.Rules)
+                {
+                    vm.SelectedRule = rule;
+                    Check($"rule {rule.Name}");
+                }
+            }
+            else
+            {
+                Check($"tab {i}");
+            }
         }
 
         Assert.Empty(unnamed);
+        // Guards against a filter that silently matches nothing: the eight tabs and the rule editor hold well over 40 inputs.
+        Assert.True(checkedInputs.Count >= 40, $"only {checkedInputs.Count} inputs were checked");
     }
 
     [AvaloniaFact]
