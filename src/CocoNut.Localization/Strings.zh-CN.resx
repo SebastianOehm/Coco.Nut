@@ -358,7 +358,7 @@
     <value>验证更新</value>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
-    <value>连接</value>
+    <value>连接(_C)</value>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>断开连接</value>
@@ -367,10 +367,10 @@
     <value>退出</value>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
-    <value>文件</value>
+    <value>文件(_F)</value>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
-    <value>帮助</value>
+    <value>帮助(_H)</value>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>历史记录</value>
@@ -382,7 +382,7 @@
     <value>UPS 变量</value>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
-    <value>视图</value>
+    <value>视图(_V)</value>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>未知</value>

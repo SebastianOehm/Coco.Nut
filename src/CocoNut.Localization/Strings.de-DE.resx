@@ -364,7 +364,7 @@
     <value>Verbinden</value>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
-    <value>Verbindung</value>
+    <value>_Verbindung</value>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>Verbindung trennen</value>
@@ -373,10 +373,10 @@
     <value>Beenden</value>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
-    <value>Datei</value>
+    <value>_Datei</value>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
-    <value>Hilfe</value>
+    <value>_Hilfe</value>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>Verlauf</value>
@@ -391,7 +391,7 @@
     <value>USV-Variablen</value>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
-    <value>Ansicht</value>
+    <value>_Ansicht</value>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>Unbekannt</value>

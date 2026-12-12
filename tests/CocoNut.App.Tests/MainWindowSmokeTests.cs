@@ -317,4 +317,22 @@ public class MainWindowSmokeTests
         Assert.Equal(key, parsed.Key);
         Assert.Equal(KeyModifiers.Meta, parsed.KeyModifiers);
     }
+
+    [AvaloniaFact]
+    public void Alt_and_the_underlined_letter_open_a_top_level_menu()
+    {
+        Strings.Culture = CultureInfo.GetCultureInfo("en");
+        using var scope = ShowWindow(DisplayStyle.Gauges, out var window, out _, out _);
+        var fileMenu = Assert.Single(window.GetLogicalDescendants().OfType<MenuItem>(), m => Equals(m.Header, Strings.Main_Menu_File));
+        Assert.False(fileMenu.IsSubMenuOpen);
+        var accessText = fileMenu.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.AccessText>().Single();
+        Assert.Equal(char.ToLowerInvariant(Strings.Main_Menu_File[Strings.Main_Menu_File.IndexOf('_') + 1]), char.ToLowerInvariant(accessText.AccessKey));
+        // Avalonia resolves access keys from the focused element, so something in the window has to have the focus.
+        window.Activate();
+        Assert.Contains(window.GetVisualDescendants().OfType<InputElement>(), e => e.Focusable && e.IsEffectivelyVisible && e.Focus());
+
+        window.KeyPress(Key.F, RawInputModifiers.Alt, PhysicalKey.F, "f");
+
+        Assert.True(fileMenu.IsSubMenuOpen);
+    }
 }

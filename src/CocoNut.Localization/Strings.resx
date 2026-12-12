@@ -508,8 +508,8 @@ along with this program. If not, see https://www.gnu.org/licenses/.</value>
     <comment>Main window Connection menu: connect to the NUT server.</comment>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
-    <value>Connection</value>
-    <comment>Main window menu bar: 'Connection' top-level menu.</comment>
+    <value>_Connection</value>
+    <comment>Main window menu bar: 'Connection' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters.</comment>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>Disconnect</value>
@@ -520,12 +520,12 @@ along with this program. If not, see https://www.gnu.org/licenses/.</value>
     <comment>Main window File menu: exits the application.</comment>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
-    <value>File</value>
-    <comment>Main window menu bar: 'File' top-level menu.</comment>
+    <value>_File</value>
+    <comment>Main window menu bar: 'File' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters.</comment>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
-    <value>Help</value>
-    <comment>Main window menu bar: 'Help' top-level menu.</comment>
+    <value>_Help</value>
+    <comment>Main window menu bar: 'Help' top-level menu. The underscore marks the Alt access key; the four top-level menus need different letters.</comment>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>History</value>
@@ -544,8 +544,8 @@ along with this program. If not, see https://www.gnu.org/licenses/.</value>
     <comment>Main window File menu: opens the UPS variables window.</comment>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
-    <value>View</value>
-    <comment>Main window menu bar: 'View' top-level menu (choice between the gauge and the digital display).</comment>
+    <value>_View</value>
+    <comment>Main window menu bar: 'View' top-level menu (choice between the gauge and the digital display). The underscore marks the Alt access key; the four top-level menus need different letters.</comment>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>Unknown</value>

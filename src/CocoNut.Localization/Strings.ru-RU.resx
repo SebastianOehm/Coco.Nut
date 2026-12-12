@@ -355,7 +355,7 @@
     <value>Проверять обновления</value>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
-    <value>Соединение</value>
+    <value>_Соединение</value>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>Отключиться</value>
@@ -364,10 +364,10 @@
     <value>Выход</value>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
-    <value>Файл</value>
+    <value>_Файл</value>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
-    <value>Помощь</value>
+    <value>_Помощь</value>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>История</value>
@@ -379,7 +379,7 @@
     <value>Переменные ИБП</value>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
-    <value>Вид</value>
+    <value>_Вид</value>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>Неизвестно</value>

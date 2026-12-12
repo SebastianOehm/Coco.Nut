@@ -570,12 +570,6 @@ About_AiUsage,ru-RU,"Значительная часть Coco.Nut написан
 About_AiUsage,uk-UA,"Значну частину Coco.Nut написано за допомогою ШІ (Claude від Anthropic, з використанням Claude Code): модель ШІ планувала й перевіряла роботу, а ШІ-субагенти написали більшу частину коду. Усі зміни спрямовувалися й перевірялися супровідниками та покриті автоматичними збірками й тестами. Будь ласка, повідомляйте про проблеми на сторінці проєкту."
 About_AiUsage,zh-CN,Coco.Nut 的大部分内容是在 AI 辅助下编写的（Anthropic 的 Claude，通过 Claude Code）：由一个 AI 模型规划和审查工作，由 AI 子代理编写大部分代码。所有更改均由维护者指导和检查，并有自动构建和测试保障。如有问题，请在项目页面反馈。
 About_AiUsage,zh-TW,Coco.Nut 的大部分內容是在 AI 輔助下撰寫的（Anthropic 的 Claude，透過 Claude Code）：由一個 AI 模型規劃並審查工作，由 AI 子代理撰寫大部分程式碼。所有變更均由維護者指導與檢查，並有自動建置與測試把關。如有問題，請在專案頁面回報。
-Main_Menu_View,de-DE,Ansicht
-Main_Menu_View,fr-FR,Affichage
-Main_Menu_View,ru-RU,Вид
-Main_Menu_View,uk-UA,Вигляд
-Main_Menu_View,zh-CN,视图
-Main_Menu_View,zh-TW,檢視
 Prefs_Misc_DisplayStyle,de-DE,Anzeige im Hauptfenster
 Prefs_Misc_DisplayStyle,fr-FR,Affichage de la fenêtre principale
 Prefs_Misc_DisplayStyle,ru-RU,Отображение в главном окне
@@ -714,3 +708,27 @@ Prefs_InvalidSettings_Tabs,ru-RU,"Исправьте отмеченные пар
 Prefs_InvalidSettings_Tabs,uk-UA,"Виправте позначені параметри, щоб зберегти: {0}"
 Prefs_InvalidSettings_Tabs,zh-CN,请修正标记的设置后再保存：{0}
 Prefs_InvalidSettings_Tabs,zh-TW,請修正標記的設定後再儲存：{0}
+Main_Menu_File,de-DE,_Datei
+Main_Menu_File,fr-FR,_Fichier
+Main_Menu_File,ru-RU,_Файл
+Main_Menu_File,uk-UA,_Файл
+Main_Menu_File,zh-CN,文件(_F)
+Main_Menu_File,zh-TW,檔案(_F)
+Main_Menu_Connection,de-DE,_Verbindung
+Main_Menu_Connection,fr-FR,_Connexion
+Main_Menu_Connection,ru-RU,_Соединение
+Main_Menu_Connection,uk-UA,_З'єднання
+Main_Menu_Connection,zh-CN,连接(_C)
+Main_Menu_Connection,zh-TW,連線(_C)
+Main_Menu_View,de-DE,_Ansicht
+Main_Menu_View,fr-FR,_Affichage
+Main_Menu_View,ru-RU,_Вид
+Main_Menu_View,uk-UA,_Вигляд
+Main_Menu_View,zh-CN,视图(_V)
+Main_Menu_View,zh-TW,檢視(_V)
+Main_Menu_Help,de-DE,_Hilfe
+Main_Menu_Help,fr-FR,Ai_de
+Main_Menu_Help,ru-RU,_Помощь
+Main_Menu_Help,uk-UA,_Допомога
+Main_Menu_Help,zh-CN,帮助(_H)
+Main_Menu_Help,zh-TW,說明(_H)

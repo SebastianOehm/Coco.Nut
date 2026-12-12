@@ -355,7 +355,7 @@
     <value>驗證更新</value>
   </data>
   <data name="Main_Menu_Connection" xml:space="preserve">
-    <value>連線</value>
+    <value>連線(_C)</value>
   </data>
   <data name="Main_Menu_Disconnect" xml:space="preserve">
     <value>中斷連線</value>
@@ -364,10 +364,10 @@
     <value>離開</value>
   </data>
   <data name="Main_Menu_File" xml:space="preserve">
-    <value>檔案</value>
+    <value>檔案(_F)</value>
   </data>
   <data name="Main_Menu_Help" xml:space="preserve">
-    <value>說明</value>
+    <value>說明(_H)</value>
   </data>
   <data name="Main_Menu_History" xml:space="preserve">
     <value>歷史記錄</value>
@@ -379,7 +379,7 @@
     <value>UPS 變數</value>
   </data>
   <data name="Main_Menu_View" xml:space="preserve">
-    <value>檢視</value>
+    <value>檢視(_V)</value>
   </data>
   <data name="Main_RuntimeUnknown" xml:space="preserve">
     <value>未知</value>
