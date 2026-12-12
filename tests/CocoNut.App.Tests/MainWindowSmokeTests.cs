@@ -296,9 +296,11 @@ public class MainWindowSmokeTests
         var window = new MainWindow(settingsService, requestExit: null) { DataContext = vm };
         window.Show();
 
-        window.KeyPressQwerty(PhysicalKey.Comma, RawInputModifiers.Control);
-        window.KeyPressQwerty(PhysicalKey.H, RawInputModifiers.Control);
-        window.KeyPressQwerty(PhysicalKey.Q, RawInputModifiers.Control);
+        // MainWindow's OnPlatform gestures resolve for the OS the tests run on: Cmd (and Cmd+Y for History) on macOS.
+        var command = OperatingSystem.IsMacOS() ? RawInputModifiers.Meta : RawInputModifiers.Control;
+        window.KeyPressQwerty(PhysicalKey.Comma, command);
+        window.KeyPressQwerty(OperatingSystem.IsMacOS() ? PhysicalKey.Y : PhysicalKey.H, command);
+        window.KeyPressQwerty(PhysicalKey.Q, command);
 
         Assert.Equal(1, navigator.ShowSettingsCount);
         Assert.Equal(1, navigator.ShowHistoryCount);
