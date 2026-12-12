@@ -15,11 +15,13 @@
     <Grid Grid.Row="0" ColumnDefinitions="Auto,Auto,Auto,*,Auto,Auto" ColumnSpacing="10" Margin="0,0,0,10">
       <StackPanel Grid.Column="0" Spacing="2" IsVisible="{Binding ShowUpsSelector}">
         <TextBlock Text="{x:Static loc:Strings.History_Ups}" FontSize="11" />
-        <ComboBox ItemsSource="{Binding UpsOptions}" SelectedItem="{Binding SelectedUps}" MinWidth="200" />
+        <ComboBox ItemsSource="{Binding UpsOptions}" SelectedItem="{Binding SelectedUps}" MinWidth="200"
+                  AutomationProperties.Name="{x:Static loc:Strings.History_Ups}" />
       </StackPanel>
       <StackPanel Grid.Column="1" Spacing="2">
         <TextBlock Text="{x:Static loc:Strings.History_Range}" FontSize="11" />
-        <ComboBox ItemsSource="{Binding RangeOptions}" SelectedItem="{Binding SelectedRange}" MinWidth="160" />
+        <ComboBox ItemsSource="{Binding RangeOptions}" SelectedItem="{Binding SelectedRange}" MinWidth="160"
+                  AutomationProperties.Name="{x:Static loc:Strings.History_Range}" />
       </StackPanel>
       <Button Grid.Column="2" Content="{x:Static loc:Strings.History_Refresh}" Command="{Binding RefreshCommand}"
               VerticalAlignment="Bottom" ToolTip.Tip="{x:Static loc:Strings.History_Refresh_ToolTip}" />
