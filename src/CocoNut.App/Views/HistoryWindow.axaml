@@ -31,7 +31,7 @@
 
     <ProgressBar Grid.Row="1" IsIndeterminate="True" IsVisible="{Binding IsLoading}" Margin="0,0,0,8" />
 
-    <TextBlock Grid.Row="2" Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" Margin="0,0,0,8"
+    <TextBlock Grid.Row="2" Text="{Binding ErrorMessage}" Classes="error" TextWrapping="Wrap" Margin="0,0,0,8"
                IsVisible="{Binding ErrorMessage, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
 
     <ScrollViewer Grid.Row="3" IsVisible="{Binding !HasNoHistory}">

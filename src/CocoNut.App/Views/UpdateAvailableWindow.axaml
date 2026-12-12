@@ -33,7 +33,7 @@
         <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}" />
       </StackPanel>
       <TextBlock Text="{Binding ErrorText}" IsVisible="{Binding HasError}" TextWrapping="Wrap"
-                 Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+                 Classes="error" />
     </StackPanel>
 
     <StackPanel Grid.Row="5" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Right" Margin="0,12,0,0">

@@ -27,13 +27,13 @@
             <StackPanel Spacing="2">
               <TextBlock Text="{x:Static loc:Strings.Prefs_Connection_Host}" />
               <TextBox Text="{Binding Host}" ToolTip.Tip="{x:Static loc:Strings.Prefs_Connection_Host_ToolTip}" />
-              <TextBlock Text="{Binding HostError}" Foreground="Red" FontSize="11" IsVisible="{Binding HostError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Text="{Binding HostError}" Classes="error" FontSize="11" IsVisible="{Binding HostError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
             <StackPanel Spacing="2">
               <TextBlock Text="{x:Static loc:Strings.Prefs_Connection_Port}" />
               <NumericUpDown Value="{Binding Port}" Minimum="1" Maximum="65535" FormatString="0" HorizontalAlignment="Left" Width="140"
                              ToolTip.Tip="{x:Static loc:Strings.Prefs_Connection_Port_ToolTip}" />
-              <TextBlock Text="{Binding PortError}" Foreground="Red" FontSize="11" IsVisible="{Binding PortError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Text="{Binding PortError}" Classes="error" FontSize="11" IsVisible="{Binding PortError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
             <StackPanel Spacing="2">
               <TextBlock Text="{x:Static loc:Strings.Prefs_Connection_UpsName}" />
@@ -45,7 +45,7 @@
               </TextBlock>
               <NumericUpDown Value="{Binding PollIntervalSeconds}" Minimum="0.1" Maximum="100" Increment="0.1" FormatString="0.0"
                              HorizontalAlignment="Left" Width="140" ToolTip.Tip="{x:Static loc:Strings.Prefs_Connection_PollingInterval_ToolTip}" />
-              <TextBlock Text="{Binding PollIntervalError}" Foreground="Red" FontSize="11" IsVisible="{Binding PollIntervalError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Text="{Binding PollIntervalError}" Classes="error" FontSize="11" IsVisible="{Binding PollIntervalError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
             <CheckBox Content="{x:Static loc:Strings.Prefs_Connection_Reconnect}" IsChecked="{Binding AutoReconnect}"
                       ToolTip.Tip="{x:Static loc:Strings.Prefs_Connection_Reconnect_ToolTip}" />
@@ -97,10 +97,10 @@
                              ToolTip.Tip="{x:Static loc:Strings.Prefs_Calibration_BatteryVoltage_MaxToolTip}" />
             </Grid>
 
-            <TextBlock Text="{Binding InputVoltageRangeError}" Foreground="Red" FontSize="11" IsVisible="{Binding InputVoltageRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
-            <TextBlock Text="{Binding OutputVoltageRangeError}" Foreground="Red" FontSize="11" IsVisible="{Binding OutputVoltageRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
-            <TextBlock Text="{Binding InputFrequencyRangeError}" Foreground="Red" FontSize="11" IsVisible="{Binding InputFrequencyRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
-            <TextBlock Text="{Binding BatteryVoltageRangeError}" Foreground="Red" FontSize="11" IsVisible="{Binding BatteryVoltageRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+            <TextBlock Text="{Binding InputVoltageRangeError}" Classes="error" FontSize="11" IsVisible="{Binding InputVoltageRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+            <TextBlock Text="{Binding OutputVoltageRangeError}" Classes="error" FontSize="11" IsVisible="{Binding OutputVoltageRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+            <TextBlock Text="{Binding InputFrequencyRangeError}" Classes="error" FontSize="11" IsVisible="{Binding InputFrequencyRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+            <TextBlock Text="{Binding BatteryVoltageRangeError}" Classes="error" FontSize="11" IsVisible="{Binding BatteryVoltageRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
 
             <StackPanel Spacing="2">
               <TextBlock Text="{x:Static loc:Strings.Prefs_Calibration_FrequencySupply}" />
@@ -113,7 +113,7 @@
               <NumericUpDown Grid.Column="1" Value="{Binding LoadMin}" Minimum="0" Maximum="100" FormatString="0" />
               <NumericUpDown Grid.Column="2" Value="{Binding LoadMax}" Minimum="0" Maximum="100" FormatString="0" />
             </Grid>
-            <TextBlock Text="{Binding LoadRangeError}" Foreground="Red" FontSize="11" IsVisible="{Binding LoadRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+            <TextBlock Text="{Binding LoadRangeError}" Classes="error" FontSize="11" IsVisible="{Binding LoadRangeError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
           </StackPanel>
         </ScrollViewer>
       </TabItem>
@@ -148,13 +148,13 @@
                                ToolTip.Tip="{x:Static loc:Strings.Prefs_Power_BatteryLimit_ToolTip}" />
                 <TextBlock Text="{x:Static loc:Strings.Prefs_Power_BatteryLimit_Unit}" VerticalAlignment="Center" />
               </StackPanel>
-              <TextBlock Text="{Binding BatteryChargeFloorError}" Foreground="Red" FontSize="11" IsVisible="{Binding BatteryChargeFloorError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Text="{Binding BatteryChargeFloorError}" Classes="error" FontSize="11" IsVisible="{Binding BatteryChargeFloorError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
             <StackPanel Spacing="2">
               <TextBlock Text="{x:Static loc:Strings.Prefs_Power_RuntimeLimit}" />
               <NumericUpDown Value="{Binding RuntimeFloorSeconds}" Minimum="0" Maximum="3600" FormatString="0" Width="140" HorizontalAlignment="Left"
                              ToolTip.Tip="{x:Static loc:Strings.Prefs_Power_RuntimeLimit_ToolTip}" />
-              <TextBlock Text="{Binding RuntimeFloorError}" Foreground="Red" FontSize="11" IsVisible="{Binding RuntimeFloorError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Text="{Binding RuntimeFloorError}" Classes="error" FontSize="11" IsVisible="{Binding RuntimeFloorError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
             <CheckBox Content="{x:Static loc:Strings.Prefs_Power_Immediate}" IsChecked="{Binding StopImmediately}"
                       ToolTip.Tip="{x:Static loc:Strings.Prefs_Power_Immediate_ToolTip}" />
@@ -169,7 +169,7 @@
               <TextBlock Text="{x:Static loc:Strings.Prefs_Power_StopDelay}" />
               <NumericUpDown Value="{Binding StopDelaySeconds}" Minimum="1" Maximum="3600" FormatString="0" Width="140" HorizontalAlignment="Left"
                              IsEnabled="{Binding IsStopDelayEnabled}" ToolTip.Tip="{x:Static loc:Strings.Prefs_Power_StopDelay_ToolTip}" />
-              <TextBlock Text="{Binding StopDelayError}" Foreground="Red" FontSize="11" IsVisible="{Binding StopDelayError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Text="{Binding StopDelayError}" Classes="error" FontSize="11" IsVisible="{Binding StopDelayError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
             <CheckBox Content="{x:Static loc:Strings.Prefs_Power_AllowExtend}" IsChecked="{Binding AllowExtendDelay}"
                       ToolTip.Tip="{x:Static loc:Strings.Prefs_Power_AllowExtend_ToolTip}" />
@@ -177,7 +177,7 @@
               <TextBlock Text="{x:Static loc:Strings.Prefs_Power_GraceTime}" />
               <NumericUpDown Value="{Binding ExtendDelaySeconds}" Minimum="1" Maximum="3600" FormatString="0" Width="140" HorizontalAlignment="Left"
                              IsEnabled="{Binding IsExtendDelayEnabled}" ToolTip.Tip="{x:Static loc:Strings.Prefs_Power_GraceTime_ToolTip}" />
-              <TextBlock Text="{Binding ExtendDelayError}" Foreground="Red" FontSize="11" IsVisible="{Binding ExtendDelayError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Text="{Binding ExtendDelayError}" Classes="error" FontSize="11" IsVisible="{Binding ExtendDelayError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
           </StackPanel>
         </ScrollViewer>
@@ -200,7 +200,7 @@
                         <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                         <TextBlock Text="{Binding Summary}" FontSize="11" Opacity="0.7" TextTrimming="CharacterEllipsis" />
                       </StackPanel>
-                      <TextBlock Grid.Column="2" Text="!" Foreground="Red" FontWeight="Bold" VerticalAlignment="Center"
+                      <TextBlock Grid.Column="2" Text="!" Classes="error" FontWeight="Bold" VerticalAlignment="Center"
                                  IsVisible="{Binding HasProblems}" ToolTip.Tip="{x:Static loc:Strings.Prefs_Rules_Invalid}" />
                     </Grid>
                   </DataTemplate>
@@ -227,18 +227,18 @@
                 </Grid>
 
                 <StackPanel Spacing="2" IsVisible="{Binding HasProblems}">
-                  <TextBlock Text="{x:Static loc:Strings.Prefs_Rules_Problems}" Foreground="Red" FontSize="11" FontWeight="Bold" />
+                  <TextBlock Text="{x:Static loc:Strings.Prefs_Rules_Problems}" Classes="error" FontSize="11" FontWeight="Bold" />
                   <ItemsControl ItemsSource="{Binding Problems}">
                     <ItemsControl.ItemTemplate>
                       <DataTemplate x:DataType="x:String">
-                        <TextBlock Text="{Binding}" Foreground="Red" FontSize="11" TextWrapping="Wrap" />
+                        <TextBlock Text="{Binding}" Classes="error" FontSize="11" TextWrapping="Wrap" />
                       </DataTemplate>
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>
                 </StackPanel>
 
-                <Border BorderThickness="1" BorderBrush="DarkOrange" CornerRadius="4" Padding="8" IsVisible="{Binding StopsComputer}">
-                  <TextBlock Text="{x:Static loc:Strings.Prefs_Rules_StopWarning}" TextWrapping="Wrap" Foreground="DarkOrange" />
+                <Border BorderThickness="1" BorderBrush="{DynamicResource WarningTextBrush}" CornerRadius="4" Padding="8" IsVisible="{Binding StopsComputer}">
+                  <TextBlock Text="{x:Static loc:Strings.Prefs_Rules_StopWarning}" TextWrapping="Wrap" Classes="warning" />
                 </Border>
 
                 <!-- Trigger -->
@@ -349,14 +349,14 @@
               <NumericUpDown Value="{Binding HistoryRetentionDays}" Minimum="{Binding HistoryRetentionMinimum}" Maximum="{Binding HistoryRetentionMaximum}"
                              FormatString="0" Width="140" HorizontalAlignment="Left"
                              ToolTip.Tip="{x:Static loc:Strings.Prefs_History_Retention_ToolTip}" />
-              <TextBlock Text="{Binding HistoryRetentionError}" Foreground="Red" FontSize="11" IsVisible="{Binding HistoryRetentionError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Text="{Binding HistoryRetentionError}" Classes="error" FontSize="11" IsVisible="{Binding HistoryRetentionError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
             <StackPanel Spacing="2">
               <TextBlock Text="{x:Static loc:Strings.Prefs_History_SampleInterval}" />
               <NumericUpDown Value="{Binding HistorySampleIntervalSeconds}" Minimum="{Binding HistorySampleIntervalMinimum}" Maximum="{Binding HistorySampleIntervalMaximum}"
                              FormatString="0" Width="140" HorizontalAlignment="Left"
                              ToolTip.Tip="{x:Static loc:Strings.Prefs_History_SampleInterval_ToolTip}" />
-              <TextBlock Text="{Binding HistorySampleIntervalError}" Foreground="Red" FontSize="11" IsVisible="{Binding HistorySampleIntervalError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Text="{Binding HistorySampleIntervalError}" Classes="error" FontSize="11" IsVisible="{Binding HistorySampleIntervalError, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
             </StackPanel>
             <Button Content="{x:Static loc:Strings.Prefs_History_Clear}" Command="{Binding ClearHistoryCommand}" HorizontalAlignment="Left"
                     ToolTip.Tip="{x:Static loc:Strings.Prefs_History_Clear_ToolTip}" />

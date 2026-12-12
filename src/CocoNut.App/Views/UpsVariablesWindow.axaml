@@ -52,7 +52,7 @@
     <Grid Grid.Row="2" IsVisible="{Binding !ShowContent}">
       <StackPanel Spacing="12" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20">
         <ProgressBar IsIndeterminate="True" Width="220" IsVisible="{Binding IsLoading}" />
-        <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" TextAlignment="Center"
+        <TextBlock Text="{Binding ErrorMessage}" Classes="error" TextWrapping="Wrap" TextAlignment="Center"
                    IsVisible="{Binding ErrorMessage, Converter={x:Static sc:StringConverters.IsNotNullOrEmpty}}" />
         <TextBlock Text="{x:Static loc:Strings.Vars_NotConnected}" TextWrapping="Wrap" TextAlignment="Center"
                    IsVisible="{Binding !IsConnected}" />
