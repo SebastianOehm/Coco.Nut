@@ -513,4 +513,18 @@ public sealed class SettingsRulesTests : IDisposable
         Assert.Equal("hello {ups}", live.Actions[0].Message);
         Assert.True(live.Enabled);
     }
+
+    [Fact]
+    public void HasName_is_false_for_an_empty_or_blank_name()
+    {
+        var f = Build(WithRules(Rule("A")));
+        var rule = f.ViewModel.Rules[0];
+        Assert.True(rule.HasName);
+
+        rule.Name = "   ";
+        Assert.False(rule.HasName);
+
+        rule.Name = string.Empty;
+        Assert.False(rule.HasName);
+    }
 }
