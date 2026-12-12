@@ -147,7 +147,7 @@ public sealed partial class SettingsViewModel : ObservableObject
 
         LoadFromWorking();
 
-        // After loading, so that the load's own normalization (e.g. an empty user name becoming null) is not a change.
+        // After loading, so that anything loading the fields writes back into the working copy does not count as a change.
         _saved = _working.Clone();
     }
 
