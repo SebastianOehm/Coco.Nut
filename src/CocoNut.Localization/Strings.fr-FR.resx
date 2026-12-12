@@ -477,6 +477,14 @@ Valeur acceptée: valeur numérique de 0 à 999.</value>
   <data name="Prefs_Calibration_Load" xml:space="preserve">
     <value>Charge UPS</value>
   </data>
+  <data name="Prefs_Calibration_Load_MinToolTip" xml:space="preserve">
+    <value>Charge minimale de l'onduleur en pourcentage.
+Valeur acceptée: valeur numérique de 0 à 100.</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MaxToolTip" xml:space="preserve">
+    <value>Charge maximale de l'onduleur en pourcentage.
+Valeur acceptée: valeur numérique de 0 à 100.</value>
+  </data>
   <data name="Prefs_Calibration_Max" xml:space="preserve">
     <value>Maxi</value>
   </data>
@@ -1082,6 +1090,21 @@ Temps restant : {1}</value>
   </data>
   <data name="Prefs_Rules_MoveDown" xml:space="preserve">
     <value>Descendre</value>
+  </data>
+  <data name="Prefs_Rules_Add_ToolTip" xml:space="preserve">
+    <value>Ajouter une nouvelle règle à la fin de la liste.</value>
+  </data>
+  <data name="Prefs_Rules_Duplicate_ToolTip" xml:space="preserve">
+    <value>Créer une copie de la règle sélectionnée.</value>
+  </data>
+  <data name="Prefs_Rules_Delete_ToolTip" xml:space="preserve">
+    <value>Supprimer la règle sélectionnée.</value>
+  </data>
+  <data name="Prefs_Rules_MoveUp_ToolTip" xml:space="preserve">
+    <value>Monter la règle sélectionnée. Les règles en haut de la liste sont évaluées en premier.</value>
+  </data>
+  <data name="Prefs_Rules_MoveDown_ToolTip" xml:space="preserve">
+    <value>Descendre la règle sélectionnée. Les règles en haut de la liste sont évaluées en premier.</value>
   </data>
   <data name="Prefs_Rules_Delete_ConfirmTitle" xml:space="preserve">
     <value>Supprimer la règle</value>

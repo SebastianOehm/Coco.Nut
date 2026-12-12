@@ -471,6 +471,12 @@
   <data name="Prefs_Calibration_Load" xml:space="preserve">
     <value>UPS 負載</value>
   </data>
+  <data name="Prefs_Calibration_Load_MinToolTip" xml:space="preserve">
+    <value>最低 UPS 負載（百分比），範圍：0-100 。</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MaxToolTip" xml:space="preserve">
+    <value>最高 UPS 負載（百分比），範圍：0-100 。</value>
+  </data>
   <data name="Prefs_Calibration_Max" xml:space="preserve">
     <value>最高</value>
   </data>
@@ -1051,6 +1057,21 @@
   </data>
   <data name="Prefs_Rules_MoveDown" xml:space="preserve">
     <value>下移</value>
+  </data>
+  <data name="Prefs_Rules_Add_ToolTip" xml:space="preserve">
+    <value>在清單末尾新增規則。</value>
+  </data>
+  <data name="Prefs_Rules_Duplicate_ToolTip" xml:space="preserve">
+    <value>複製所選規則。</value>
+  </data>
+  <data name="Prefs_Rules_Delete_ToolTip" xml:space="preserve">
+    <value>刪除所選規則。</value>
+  </data>
+  <data name="Prefs_Rules_MoveUp_ToolTip" xml:space="preserve">
+    <value>將所選規則上移。清單中靠上的規則優先評估。</value>
+  </data>
+  <data name="Prefs_Rules_MoveDown_ToolTip" xml:space="preserve">
+    <value>將所選規則下移。清單中靠上的規則優先評估。</value>
   </data>
   <data name="Prefs_Rules_Delete_ConfirmTitle" xml:space="preserve">
     <value>刪除規則</value>

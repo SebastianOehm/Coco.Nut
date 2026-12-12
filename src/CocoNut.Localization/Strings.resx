@@ -671,7 +671,17 @@ Accepted value: numeric value from 0 to 999.</value>
   </data>
   <data name="Prefs_Calibration_Load" xml:space="preserve">
     <value>UPS load</value>
-    <comment>Settings &gt; Calibration: row label for the UPS load gauge (no min/max, always 0-100%).</comment>
+    <comment>Settings &gt; Calibration: row label for the UPS load gauge's min/max fields (0-100%).</comment>
+  </data>
+  <data name="Prefs_Calibration_Load_MinToolTip" xml:space="preserve">
+    <value>Minimum UPS load in percent.
+Accepted value: numeric value from 0 to 100.</value>
+    <comment>Settings &gt; Calibration: tooltip for the minimum UPS load field.</comment>
+  </data>
+  <data name="Prefs_Calibration_Load_MaxToolTip" xml:space="preserve">
+    <value>Maximum UPS load in percent.
+Accepted value: numeric value from 0 to 100.</value>
+    <comment>Settings &gt; Calibration: tooltip for the maximum UPS load field.</comment>
   </data>
   <data name="Prefs_Calibration_Max" xml:space="preserve">
     <value>Max</value>
@@ -1509,6 +1519,26 @@ Remaining time: {1}</value>
   <data name="Prefs_Rules_MoveDown" xml:space="preserve">
     <value>Move down</value>
     <comment>Settings &gt; Rules: button that moves the selected rule down (lower priority).</comment>
+  </data>
+  <data name="Prefs_Rules_Add_ToolTip" xml:space="preserve">
+    <value>Add a new rule at the end of the list.</value>
+    <comment>Settings &gt; Rules: tooltip of the Add button (Prefs_Rules_Add).</comment>
+  </data>
+  <data name="Prefs_Rules_Duplicate_ToolTip" xml:space="preserve">
+    <value>Create a copy of the selected rule.</value>
+    <comment>Settings &gt; Rules: tooltip of the Duplicate button (Prefs_Rules_Duplicate).</comment>
+  </data>
+  <data name="Prefs_Rules_Delete_ToolTip" xml:space="preserve">
+    <value>Delete the selected rule.</value>
+    <comment>Settings &gt; Rules: tooltip of the Delete button (Prefs_Rules_Delete).</comment>
+  </data>
+  <data name="Prefs_Rules_MoveUp_ToolTip" xml:space="preserve">
+    <value>Move the selected rule up. Rules higher in the list are evaluated first.</value>
+    <comment>Settings &gt; Rules: tooltip of the Move up button (Prefs_Rules_MoveUp).</comment>
+  </data>
+  <data name="Prefs_Rules_MoveDown_ToolTip" xml:space="preserve">
+    <value>Move the selected rule down. Rules higher in the list are evaluated first.</value>
+    <comment>Settings &gt; Rules: tooltip of the Move down button (Prefs_Rules_MoveDown).</comment>
   </data>
   <data name="Prefs_Rules_Delete_ConfirmTitle" xml:space="preserve">
     <value>Delete rule</value>

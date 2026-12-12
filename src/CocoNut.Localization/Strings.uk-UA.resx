@@ -480,6 +480,14 @@
   <data name="Prefs_Calibration_Load" xml:space="preserve">
     <value>Навантаження ДБЖ</value>
   </data>
+  <data name="Prefs_Calibration_Load_MinToolTip" xml:space="preserve">
+    <value>Мінімальне навантаження ДБЖ у відсотках.
+Число від 0 до 100.</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MaxToolTip" xml:space="preserve">
+    <value>Максимальне навантаження ДБЖ у відсотках.
+Число від 0 до 100.</value>
+  </data>
   <data name="Prefs_Calibration_Max" xml:space="preserve">
     <value>Максимум</value>
   </data>
@@ -1081,6 +1089,21 @@ IPV4 / IPV6 / доменне ім'я.</value>
   </data>
   <data name="Prefs_Rules_MoveDown" xml:space="preserve">
     <value>Вниз</value>
+  </data>
+  <data name="Prefs_Rules_Add_ToolTip" xml:space="preserve">
+    <value>Додати нове правило в кінець списку.</value>
+  </data>
+  <data name="Prefs_Rules_Duplicate_ToolTip" xml:space="preserve">
+    <value>Створити копію вибраного правила.</value>
+  </data>
+  <data name="Prefs_Rules_Delete_ToolTip" xml:space="preserve">
+    <value>Видалити вибране правило.</value>
+  </data>
+  <data name="Prefs_Rules_MoveUp_ToolTip" xml:space="preserve">
+    <value>Перемістити вибране правило вгору. Правила вище у списку перевіряються першими.</value>
+  </data>
+  <data name="Prefs_Rules_MoveDown_ToolTip" xml:space="preserve">
+    <value>Перемістити вибране правило вниз. Правила вище у списку перевіряються першими.</value>
   </data>
   <data name="Prefs_Rules_Delete_ConfirmTitle" xml:space="preserve">
     <value>Видалення правила</value>

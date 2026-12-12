@@ -612,3 +612,55 @@ Main_InfoOverride_Watermark,ru-RU,"Оставьте пустым, чтобы у�
 Main_InfoOverride_Watermark,uk-UA,"Залиште порожнім, щоб видалити"
 Main_InfoOverride_Watermark,zh-CN,留空可删除
 Main_InfoOverride_Watermark,zh-TW,留空可刪除
+Prefs_Calibration_Load_MinToolTip,de-DE,"Minimale USV-Last in Prozent.
+Wertebereich: Numerischer Wert von 0 bis 100."
+Prefs_Calibration_Load_MinToolTip,fr-FR,"Charge minimale de l'onduleur en pourcentage.
+Valeur acceptée: valeur numérique de 0 à 100."
+Prefs_Calibration_Load_MinToolTip,ru-RU,"Минимальная нагрузка ИБП в процентах.
+Число от 0 до 100."
+Prefs_Calibration_Load_MinToolTip,uk-UA,"Мінімальне навантаження ДБЖ у відсотках.
+Число від 0 до 100."
+Prefs_Calibration_Load_MinToolTip,zh-CN,"最低 UPS 负载（百分比）。
+取值：0-100 之间的数值。"
+Prefs_Calibration_Load_MinToolTip,zh-TW,最低 UPS 負載（百分比），範圍：0-100 。
+Prefs_Calibration_Load_MaxToolTip,de-DE,"Maximale USV-Last in Prozent.
+Wertebereich: Numerischer Wert von 0 bis 100."
+Prefs_Calibration_Load_MaxToolTip,fr-FR,"Charge maximale de l'onduleur en pourcentage.
+Valeur acceptée: valeur numérique de 0 à 100."
+Prefs_Calibration_Load_MaxToolTip,ru-RU,"Максимальная нагрузка ИБП в процентах.
+Число от 0 до 100."
+Prefs_Calibration_Load_MaxToolTip,uk-UA,"Максимальне навантаження ДБЖ у відсотках.
+Число від 0 до 100."
+Prefs_Calibration_Load_MaxToolTip,zh-CN,"最高 UPS 负载（百分比）。
+取值：0-100 之间的数值。"
+Prefs_Calibration_Load_MaxToolTip,zh-TW,最高 UPS 負載（百分比），範圍：0-100 。
+Prefs_Rules_Add_ToolTip,de-DE,Eine neue Regel am Ende der Liste hinzufügen.
+Prefs_Rules_Add_ToolTip,fr-FR,Ajouter une nouvelle règle à la fin de la liste.
+Prefs_Rules_Add_ToolTip,ru-RU,Добавить новое правило в конец списка.
+Prefs_Rules_Add_ToolTip,uk-UA,Додати нове правило в кінець списку.
+Prefs_Rules_Add_ToolTip,zh-CN,在列表末尾添加新规则。
+Prefs_Rules_Add_ToolTip,zh-TW,在清單末尾新增規則。
+Prefs_Rules_Duplicate_ToolTip,de-DE,Eine Kopie der ausgewählten Regel erstellen.
+Prefs_Rules_Duplicate_ToolTip,fr-FR,Créer une copie de la règle sélectionnée.
+Prefs_Rules_Duplicate_ToolTip,ru-RU,Создать копию выбранного правила.
+Prefs_Rules_Duplicate_ToolTip,uk-UA,Створити копію вибраного правила.
+Prefs_Rules_Duplicate_ToolTip,zh-CN,复制所选规则。
+Prefs_Rules_Duplicate_ToolTip,zh-TW,複製所選規則。
+Prefs_Rules_Delete_ToolTip,de-DE,Die ausgewählte Regel löschen.
+Prefs_Rules_Delete_ToolTip,fr-FR,Supprimer la règle sélectionnée.
+Prefs_Rules_Delete_ToolTip,ru-RU,Удалить выбранное правило.
+Prefs_Rules_Delete_ToolTip,uk-UA,Видалити вибране правило.
+Prefs_Rules_Delete_ToolTip,zh-CN,删除所选规则。
+Prefs_Rules_Delete_ToolTip,zh-TW,刪除所選規則。
+Prefs_Rules_MoveUp_ToolTip,de-DE,Die ausgewählte Regel nach oben verschieben. Regeln weiter oben werden zuerst ausgewertet.
+Prefs_Rules_MoveUp_ToolTip,fr-FR,Monter la règle sélectionnée. Les règles en haut de la liste sont évaluées en premier.
+Prefs_Rules_MoveUp_ToolTip,ru-RU,Переместить выбранное правило вверх. Правила выше в списке проверяются первыми.
+Prefs_Rules_MoveUp_ToolTip,uk-UA,Перемістити вибране правило вгору. Правила вище у списку перевіряються першими.
+Prefs_Rules_MoveUp_ToolTip,zh-CN,将所选规则上移。列表中靠上的规则优先评估。
+Prefs_Rules_MoveUp_ToolTip,zh-TW,將所選規則上移。清單中靠上的規則優先評估。
+Prefs_Rules_MoveDown_ToolTip,de-DE,Die ausgewählte Regel nach unten verschieben. Regeln weiter oben werden zuerst ausgewertet.
+Prefs_Rules_MoveDown_ToolTip,fr-FR,Descendre la règle sélectionnée. Les règles en haut de la liste sont évaluées en premier.
+Prefs_Rules_MoveDown_ToolTip,ru-RU,Переместить выбранное правило вниз. Правила выше в списке проверяются первыми.
+Prefs_Rules_MoveDown_ToolTip,uk-UA,Перемістити вибране правило вниз. Правила вище у списку перевіряються першими.
+Prefs_Rules_MoveDown_ToolTip,zh-CN,将所选规则下移。列表中靠上的规则优先评估。
+Prefs_Rules_MoveDown_ToolTip,zh-TW,將所選規則下移。清單中靠上的規則優先評估。

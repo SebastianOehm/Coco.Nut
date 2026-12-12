@@ -489,6 +489,14 @@ Wertebereich: Numerischer Wert von 0 bis 999.</value>
   <data name="Prefs_Calibration_Load" xml:space="preserve">
     <value>USV-Last</value>
   </data>
+  <data name="Prefs_Calibration_Load_MinToolTip" xml:space="preserve">
+    <value>Minimale USV-Last in Prozent.
+Wertebereich: Numerischer Wert von 0 bis 100.</value>
+  </data>
+  <data name="Prefs_Calibration_Load_MaxToolTip" xml:space="preserve">
+    <value>Maximale USV-Last in Prozent.
+Wertebereich: Numerischer Wert von 0 bis 100.</value>
+  </data>
   <data name="Prefs_Calibration_Max" xml:space="preserve">
     <value>Max</value>
   </data>
@@ -1102,6 +1110,21 @@ Verbleibende Zeit: {1}</value>
   </data>
   <data name="Prefs_Rules_MoveDown" xml:space="preserve">
     <value>Nach unten</value>
+  </data>
+  <data name="Prefs_Rules_Add_ToolTip" xml:space="preserve">
+    <value>Eine neue Regel am Ende der Liste hinzufügen.</value>
+  </data>
+  <data name="Prefs_Rules_Duplicate_ToolTip" xml:space="preserve">
+    <value>Eine Kopie der ausgewählten Regel erstellen.</value>
+  </data>
+  <data name="Prefs_Rules_Delete_ToolTip" xml:space="preserve">
+    <value>Die ausgewählte Regel löschen.</value>
+  </data>
+  <data name="Prefs_Rules_MoveUp_ToolTip" xml:space="preserve">
+    <value>Die ausgewählte Regel nach oben verschieben. Regeln weiter oben werden zuerst ausgewertet.</value>
+  </data>
+  <data name="Prefs_Rules_MoveDown_ToolTip" xml:space="preserve">
+    <value>Die ausgewählte Regel nach unten verschieben. Regeln weiter oben werden zuerst ausgewertet.</value>
   </data>
   <data name="Prefs_Rules_Delete_ConfirmTitle" xml:space="preserve">
     <value>Regel löschen</value>
