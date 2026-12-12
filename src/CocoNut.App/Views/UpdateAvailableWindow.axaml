@@ -41,7 +41,7 @@
               IsVisible="{Binding CanSelfUpdate}" Classes="accent" />
       <Button Content="{x:Static loc:Strings.Prefs_Update_OpenReleasePage}" Command="{Binding OpenReleasePageCommand}"
               Classes.accent="{Binding IsReleasePagePrimary}" />
-      <Button Content="{x:Static loc:Strings.Common_Close}" Click="OnCloseClick" />
+      <Button Content="{x:Static loc:Strings.Common_Close}" Click="OnCloseClick" IsCancel="True" />
     </StackPanel>
   </Grid>
 </Window>

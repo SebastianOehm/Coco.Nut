@@ -27,6 +27,6 @@
     <ScrollViewer MaxHeight="120">
       <TextBlock Text="{x:Static loc:Strings.About_License}" TextWrapping="Wrap" FontSize="10" Opacity="0.6" />
     </ScrollViewer>
-    <Button Content="{x:Static loc:Strings.Common_Close}" Click="OnCloseClick" HorizontalAlignment="Right" />
+    <Button Content="{x:Static loc:Strings.Common_Close}" Click="OnCloseClick" IsCancel="True" HorizontalAlignment="Right" />
   </StackPanel>
 </Window>
