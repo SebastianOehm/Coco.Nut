@@ -694,3 +694,9 @@ Prefs_Rules_Summary_ConnectionLost,ru-RU,Связь потеряна на {0}
 Prefs_Rules_Summary_ConnectionLost,uk-UA,Зв'язок втрачено на {0}
 Prefs_Rules_Summary_ConnectionLost,zh-CN,连接中断 {0}
 Prefs_Rules_Summary_ConnectionLost,zh-TW,連線中斷 {0}
+Prefs_Rules_Unnamed,de-DE,(Regel ohne Namen)
+Prefs_Rules_Unnamed,fr-FR,(règle sans nom)
+Prefs_Rules_Unnamed,ru-RU,(правило без имени)
+Prefs_Rules_Unnamed,uk-UA,(правило без назви)
+Prefs_Rules_Unnamed,zh-CN,（未命名规则）
+Prefs_Rules_Unnamed,zh-TW,（未命名規則）

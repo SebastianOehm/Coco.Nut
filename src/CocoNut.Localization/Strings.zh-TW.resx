@@ -1094,6 +1094,9 @@
   <data name="Prefs_Rules_Name" xml:space="preserve">
     <value>名稱</value>
   </data>
+  <data name="Prefs_Rules_Unnamed" xml:space="preserve">
+    <value>（未命名規則）</value>
+  </data>
   <data name="Prefs_Rules_Enabled" xml:space="preserve">
     <value>啟用</value>
   </data>

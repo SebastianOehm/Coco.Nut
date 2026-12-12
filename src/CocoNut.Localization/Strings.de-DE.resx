@@ -1147,6 +1147,9 @@ Verbleibende Zeit: {1}</value>
   <data name="Prefs_Rules_Name" xml:space="preserve">
     <value>Name</value>
   </data>
+  <data name="Prefs_Rules_Unnamed" xml:space="preserve">
+    <value>(Regel ohne Namen)</value>
+  </data>
   <data name="Prefs_Rules_Enabled" xml:space="preserve">
     <value>Aktiviert</value>
   </data>

@@ -1568,6 +1568,10 @@ Remaining time: {1}</value>
     <value>Name</value>
     <comment>Settings &gt; Rules: label of the rule name field.</comment>
   </data>
+  <data name="Prefs_Rules_Unnamed" xml:space="preserve">
+    <value>(unnamed rule)</value>
+    <comment>Settings &gt; Rules: placeholder shown in the rule list, dimmed and italic, for a rule whose name is empty.</comment>
+  </data>
   <data name="Prefs_Rules_Enabled" xml:space="preserve">
     <value>Enabled</value>
     <comment>Settings &gt; Rules: checkbox that enables or disables a rule.</comment>
