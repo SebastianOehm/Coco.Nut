@@ -743,6 +743,12 @@
   <data name="Prefs_Title" xml:space="preserve">
     <value>选项</value>
   </data>
+  <data name="Prefs_InvalidSettings" xml:space="preserve">
+    <value>部分设置无效。请修正后再保存。</value>
+  </data>
+  <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
+    <value>请修正标记的设置后再保存：{0}</value>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>稳定或开发分支</value>
   </data>

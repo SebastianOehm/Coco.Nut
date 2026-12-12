@@ -741,6 +741,12 @@ IPV4 / IPV6 / доменне ім'я.</value>
   <data name="Prefs_Title" xml:space="preserve">
     <value>Опції</value>
   </data>
+  <data name="Prefs_InvalidSettings" xml:space="preserve">
+    <value>Деякі параметри недійсні. Виправте їх, щоб зберегти.</value>
+  </data>
+  <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
+    <value>Виправте позначені параметри, щоб зберегти: {0}</value>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Стабільна чи налагоджувальна версія</value>
   </data>

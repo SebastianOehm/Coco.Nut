@@ -702,3 +702,15 @@ Prefs_Rules_Unnamed,zh-CN,（未命名规则）
 Prefs_Rules_Unnamed,zh-TW,（未命名規則）
 Prefs_Calibration_Tab,fr-FR,Calibrage
 UpsStatus_CAL,fr-FR,Calibrage
+Prefs_InvalidSettings,de-DE,"Einige Einstellungen sind ungültig. Korrigieren Sie sie, um zu speichern."
+Prefs_InvalidSettings,fr-FR,Certains paramètres ne sont pas valides. Corrigez-les pour enregistrer.
+Prefs_InvalidSettings,ru-RU,"Некоторые параметры недопустимы. Исправьте их, чтобы сохранить."
+Prefs_InvalidSettings,uk-UA,"Деякі параметри недійсні. Виправте їх, щоб зберегти."
+Prefs_InvalidSettings,zh-CN,部分设置无效。请修正后再保存。
+Prefs_InvalidSettings,zh-TW,部分設定無效。請修正後再儲存。
+Prefs_InvalidSettings_Tabs,de-DE,"Korrigieren Sie die markierten Einstellungen, um zu speichern: {0}"
+Prefs_InvalidSettings_Tabs,fr-FR,Corrigez les paramètres signalés pour enregistrer : {0}
+Prefs_InvalidSettings_Tabs,ru-RU,"Исправьте отмеченные параметры, чтобы сохранить: {0}"
+Prefs_InvalidSettings_Tabs,uk-UA,"Виправте позначені параметри, щоб зберегти: {0}"
+Prefs_InvalidSettings_Tabs,zh-CN,请修正标记的设置后再保存：{0}
+Prefs_InvalidSettings_Tabs,zh-TW,請修正標記的設定後再儲存：{0}

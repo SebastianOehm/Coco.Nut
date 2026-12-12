@@ -1023,6 +1023,14 @@ Accepted value: numeric value from 0 to 3600.</value>
     <value>Options</value>
     <comment>Settings window title.</comment>
   </data>
+  <data name="Prefs_InvalidSettings" xml:space="preserve">
+    <value>Some settings are invalid. Fix them to save.</value>
+    <comment>Settings window: shown next to the disabled OK/Apply buttons while a setting is invalid and no tab can be named.</comment>
+  </data>
+  <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
+    <value>Fix the marked settings to save: {0}</value>
+    <comment>Settings window: shown next to the disabled OK/Apply buttons while a setting is invalid. {0} = the names of the tabs with problems, comma-separated (e.g. "Calibration, Rules").</comment>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Update channel</value>
     <comment>Settings &gt; Update: label for the update channel selector.</comment>

@@ -735,6 +735,12 @@ IPV4 / IPV6 / доменное имя.</value>
   <data name="Prefs_Title" xml:space="preserve">
     <value>Опции</value>
   </data>
+  <data name="Prefs_InvalidSettings" xml:space="preserve">
+    <value>Некоторые параметры недопустимы. Исправьте их, чтобы сохранить.</value>
+  </data>
+  <data name="Prefs_InvalidSettings_Tabs" xml:space="preserve">
+    <value>Исправьте отмеченные параметры, чтобы сохранить: {0}</value>
+  </data>
   <data name="Prefs_Update_Channel" xml:space="preserve">
     <value>Стабильная или отладочная версия</value>
   </data>
