@@ -131,15 +131,20 @@ public sealed class TrayIconController : IDisposable
 
     /// <summary>
     /// Formats <see cref="Strings.Tray_Tooltip"/> from <paramref name="upsName"/>/<paramref name="statusText"/>, appends
-    /// <paramref name="batteryText"/> (see <see cref="BuildBatteryText"/>) when there is one, so the charge can be read
-    /// without opening the window, and truncates the result to <see cref="MaxTooltipLength"/> characters if needed.
+    /// <paramref name="batteryText"/> (see <see cref="BuildBatteryText"/>) when there is one and it fits, so the charge can
+    /// be read without opening the window, and truncates the result to <see cref="MaxTooltipLength"/> characters if needed.
     /// </summary>
     public static string BuildTooltip(string upsName, string statusText, string? batteryText = null)
     {
         var tooltip = string.Format(CultureInfo.CurrentCulture, Strings.Tray_Tooltip, upsName, statusText);
         if (!string.IsNullOrEmpty(batteryText))
         {
-            tooltip = $"{tooltip} – {batteryText}";
+            // Left out rather than cut: a runtime cut to "0:4" would read as a wrong value.
+            var withBattery = $"{tooltip} – {batteryText}";
+            if (withBattery.Length <= MaxTooltipLength)
+            {
+                tooltip = withBattery;
+            }
         }
 
         return tooltip.Length <= MaxTooltipLength ? tooltip : tooltip[..MaxTooltipLength];

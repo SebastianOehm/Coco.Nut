@@ -43,6 +43,16 @@ public class TrayIconControllerTooltipTests
     }
 
     [Fact]
+    public void A_battery_text_that_does_not_fit_is_left_out_rather_than_cut()
+    {
+        var name = new string('x', 40);
+
+        var tooltip = TrayIconController.BuildTooltip(name, "Connected", "92%, 0:48:00");
+
+        Assert.Equal($"{name} – Connected", tooltip);
+    }
+
+    [Fact]
     public void The_battery_text_has_the_charge_and_the_runtime()
     {
         var reading = Reading(charge: 92, runtime: TimeSpan.FromMinutes(48));
