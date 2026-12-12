@@ -112,6 +112,52 @@ public sealed class SettingsViewModelTests : IDisposable
     }
 
     [Fact]
+    public void Valid_settings_mark_no_tab_and_show_no_hint()
+    {
+        var f = Build();
+
+        Assert.False(f.ViewModel.HasConnectionErrors);
+        Assert.False(f.ViewModel.HasCalibrationErrors);
+        Assert.False(f.ViewModel.HasPowerErrors);
+        Assert.False(f.ViewModel.HasRulesErrors);
+        Assert.False(f.ViewModel.HasHistoryErrors);
+        Assert.Null(f.ViewModel.InvalidSettingsText);
+    }
+
+    [Fact]
+    public void Errors_mark_their_tabs_and_the_hint_names_them()
+    {
+        var f = Build();
+
+        f.ViewModel.InputVoltageMin = 250;
+        f.ViewModel.InputVoltageMax = 200;
+        f.ViewModel.Port = 0;
+
+        Assert.True(f.ViewModel.HasConnectionErrors);
+        Assert.True(f.ViewModel.HasCalibrationErrors);
+        Assert.False(f.ViewModel.HasPowerErrors);
+        Assert.False(f.ViewModel.HasRulesErrors);
+        Assert.False(f.ViewModel.HasHistoryErrors);
+        Assert.Equal(
+            string.Format(CultureInfo.CurrentCulture, Strings.Prefs_InvalidSettings_Tabs, $"{Strings.Prefs_Connection_Tab}, {Strings.Prefs_Calibration_Tab}"),
+            f.ViewModel.InvalidSettingsText);
+    }
+
+    [Fact]
+    public void Fixing_the_errors_clears_the_tab_marks_and_the_hint()
+    {
+        var f = Build();
+        f.ViewModel.Host = string.Empty;
+        Assert.True(f.ViewModel.HasConnectionErrors);
+        Assert.NotNull(f.ViewModel.InvalidSettingsText);
+
+        f.ViewModel.Host = "nutserver2";
+
+        Assert.False(f.ViewModel.HasConnectionErrors);
+        Assert.Null(f.ViewModel.InvalidSettingsText);
+    }
+
+    [Fact]
     public void Fixing_the_only_error_clears_it_and_allows_saving_again()
     {
         var f = Build();

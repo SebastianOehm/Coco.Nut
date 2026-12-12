@@ -855,6 +855,80 @@ public sealed partial class SettingsViewModel : ObservableObject
 
     private bool CanSaveOrApply() => !HasErrors;
 
+    /// <summary>The Connection tab has a validation problem (its header shows a marker).</summary>
+    [ObservableProperty]
+    private bool _hasConnectionErrors;
+
+    /// <summary>The Calibration tab has a validation problem.</summary>
+    [ObservableProperty]
+    private bool _hasCalibrationErrors;
+
+    /// <summary>The Shutdown options (Power) tab has a validation problem.</summary>
+    [ObservableProperty]
+    private bool _hasPowerErrors;
+
+    /// <summary>The Rules tab has a validation problem.</summary>
+    [ObservableProperty]
+    private bool _hasRulesErrors;
+
+    /// <summary>The History tab has a validation problem.</summary>
+    [ObservableProperty]
+    private bool _hasHistoryErrors;
+
+    /// <summary>
+    /// Shown next to the disabled OK/Apply buttons: why they are disabled and on which tabs the problems are, since the
+    /// tab that is open may not be one of them. <see langword="null"/> while the settings are valid.
+    /// </summary>
+    [ObservableProperty]
+    private string? _invalidSettingsText;
+
+    private void UpdateTabErrors(IReadOnlyList<SettingsValidationProblem> problems)
+    {
+        bool Any(string prefix) => problems.Any(p => p.PropertyPath.StartsWith(prefix, StringComparison.Ordinal));
+
+        HasConnectionErrors = Any("Connection.");
+        HasCalibrationErrors = Any("Calibration.");
+        HasPowerErrors = Any("Power.");
+        HasRulesErrors = Any("Actions.");
+        HasHistoryErrors = Any("History.");
+
+        if (problems.Count == 0)
+        {
+            InvalidSettingsText = null;
+            return;
+        }
+
+        var tabs = new List<string>();
+        if (HasConnectionErrors)
+        {
+            tabs.Add(Strings.Prefs_Connection_Tab);
+        }
+
+        if (HasCalibrationErrors)
+        {
+            tabs.Add(Strings.Prefs_Calibration_Tab);
+        }
+
+        if (HasPowerErrors)
+        {
+            tabs.Add(Strings.Prefs_Power_Tab);
+        }
+
+        if (HasRulesErrors)
+        {
+            tabs.Add(Strings.Prefs_Rules_Tab);
+        }
+
+        if (HasHistoryErrors)
+        {
+            tabs.Add(Strings.Prefs_History_Tab);
+        }
+
+        InvalidSettingsText = tabs.Count == 0
+            ? Strings.Prefs_InvalidSettings
+            : string.Format(CultureInfo.CurrentCulture, Strings.Prefs_InvalidSettings_Tabs, string.Join(", ", tabs));
+    }
+
     [RelayCommand(CanExecute = nameof(CanSaveOrApply))]
     private async Task SaveAsync()
     {
@@ -986,6 +1060,7 @@ public sealed partial class SettingsViewModel : ObservableObject
             }
         }
 
+        UpdateTabErrors(problems);
         HasErrors = problems.Count > 0;
     }
 

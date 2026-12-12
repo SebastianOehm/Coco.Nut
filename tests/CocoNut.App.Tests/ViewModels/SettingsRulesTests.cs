@@ -527,4 +527,16 @@ public sealed class SettingsRulesTests : IDisposable
         rule.Name = string.Empty;
         Assert.False(rule.HasName);
     }
+
+    [Fact]
+    public void An_invalid_rule_marks_the_rules_tab()
+    {
+        var f = Build(WithRules(Rule("A")));
+        Assert.False(f.ViewModel.HasRulesErrors);
+
+        f.ViewModel.Rules[0].Name = string.Empty;
+
+        Assert.True(f.ViewModel.HasRulesErrors);
+        Assert.Contains(Strings.Prefs_Rules_Tab, f.ViewModel.InvalidSettingsText, StringComparison.Ordinal);
+    }
 }
