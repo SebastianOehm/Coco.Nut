@@ -664,3 +664,33 @@ Prefs_Rules_MoveDown_ToolTip,ru-RU,Переместить выбранное п�
 Prefs_Rules_MoveDown_ToolTip,uk-UA,Перемістити вибране правило вниз. Правила вище у списку перевіряються першими.
 Prefs_Rules_MoveDown_ToolTip,zh-CN,将所选规则下移。列表中靠上的规则优先评估。
 Prefs_Rules_MoveDown_ToolTip,zh-TW,將所選規則下移。清單中靠上的規則優先評估。
+Duration_Hours,de-DE,{0} h
+Duration_Hours,fr-FR,{0} h
+Duration_Hours,ru-RU,{0} ч
+Duration_Hours,uk-UA,{0} год
+Duration_Hours,zh-CN,{0} 小时
+Duration_Hours,zh-TW,{0} 小時
+Duration_Minutes,de-DE,{0} min
+Duration_Minutes,fr-FR,{0} min
+Duration_Minutes,ru-RU,{0} мин
+Duration_Minutes,uk-UA,{0} хв
+Duration_Minutes,zh-CN,{0} 分钟
+Duration_Minutes,zh-TW,{0} 分鐘
+Duration_Seconds,de-DE,{0} s
+Duration_Seconds,fr-FR,{0} s
+Duration_Seconds,ru-RU,{0} с
+Duration_Seconds,uk-UA,{0} с
+Duration_Seconds,zh-CN,{0} 秒
+Duration_Seconds,zh-TW,{0} 秒
+Prefs_Rules_Summary_OnBatteryFor,de-DE,{0} im Batteriebetrieb
+Prefs_Rules_Summary_OnBatteryFor,fr-FR,Sur batterie depuis {0}
+Prefs_Rules_Summary_OnBatteryFor,ru-RU,От батареи {0}
+Prefs_Rules_Summary_OnBatteryFor,uk-UA,Від батареї {0}
+Prefs_Rules_Summary_OnBatteryFor,zh-CN,使用电池 {0}
+Prefs_Rules_Summary_OnBatteryFor,zh-TW,使用電池 {0}
+Prefs_Rules_Summary_ConnectionLost,de-DE,Verbindung {0} verloren
+Prefs_Rules_Summary_ConnectionLost,fr-FR,Connexion perdue depuis {0}
+Prefs_Rules_Summary_ConnectionLost,ru-RU,Связь потеряна на {0}
+Prefs_Rules_Summary_ConnectionLost,uk-UA,Зв'язок втрачено на {0}
+Prefs_Rules_Summary_ConnectionLost,zh-CN,连接中断 {0}
+Prefs_Rules_Summary_ConnectionLost,zh-TW,連線中斷 {0}

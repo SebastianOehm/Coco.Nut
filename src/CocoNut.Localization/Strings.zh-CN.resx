@@ -1273,10 +1273,19 @@
     <value>{0}，使用电池时</value>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>使用电池 {0} 秒</value>
+    <value>使用电池 {0}</value>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>连接中断 {0} 秒</value>
+    <value>连接中断 {0}</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} 小时</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} 分钟</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} 秒</value>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>无标志</value>

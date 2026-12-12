@@ -1271,10 +1271,19 @@ IPV4 / IPV6 / доменне ім'я.</value>
     <value>{0}, від батареї</value>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>Від батареї {0} с</value>
+    <value>Від батареї {0}</value>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>Зв'язок втрачено на {0} с</value>
+    <value>Зв'язок втрачено на {0}</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} год</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} хв</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} с</value>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>немає прапорців</value>

@@ -1292,10 +1292,19 @@ Verbleibende Zeit: {1}</value>
     <value>{0}, im Batteriebetrieb</value>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>{0} s im Batteriebetrieb</value>
+    <value>{0} im Batteriebetrieb</value>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>Verbindung {0} s verloren</value>
+    <value>Verbindung {0} verloren</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>keine Flags</value>

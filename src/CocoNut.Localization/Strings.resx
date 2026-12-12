@@ -1761,12 +1761,24 @@ Remaining time: {1}</value>
     <comment>Rule summary: suffix of a value trigger that only applies on battery. {0} = the trigger summary so far.</comment>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>On battery for {0} s</value>
-    <comment>Rule summary of an on-battery-for trigger. {0} = seconds.</comment>
+    <value>On battery for {0}</value>
+    <comment>Rule summary of an on-battery-for trigger. {0} = the duration, formatted with the Duration_* units (e.g. "5 min").</comment>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>Connection lost for {0} s</value>
-    <comment>Rule summary of a connection-lost trigger. {0} = seconds.</comment>
+    <value>Connection lost for {0}</value>
+    <comment>Rule summary of a connection-lost trigger. {0} = the duration, formatted with the Duration_* units (e.g. "5 min").</comment>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} h</value>
+    <comment>Rule summaries: the hours part of a duration, e.g. "1 h 30 min". {0} = whole hours.</comment>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} min</value>
+    <comment>Rule summaries: the minutes part of a duration, e.g. "1 h 30 min". {0} = whole minutes.</comment>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
+    <comment>Rule summaries: the seconds part of a duration, e.g. "2 min 30 s". {0} = whole seconds.</comment>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>no flags</value>

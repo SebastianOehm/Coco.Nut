@@ -1265,10 +1265,19 @@ IPV4 / IPV6 / доменное имя.</value>
     <value>{0}, от батареи</value>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>От батареи {0} с</value>
+    <value>От батареи {0}</value>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>Связь потеряна на {0} с</value>
+    <value>Связь потеряна на {0}</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} ч</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} мин</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} с</value>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>нет флагов</value>

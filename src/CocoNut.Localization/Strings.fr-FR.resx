@@ -1272,10 +1272,19 @@ Temps restant : {1}</value>
     <value>{0}, sur batterie</value>
   </data>
   <data name="Prefs_Rules_Summary_OnBatteryFor" xml:space="preserve">
-    <value>Sur batterie depuis {0} s</value>
+    <value>Sur batterie depuis {0}</value>
   </data>
   <data name="Prefs_Rules_Summary_ConnectionLost" xml:space="preserve">
-    <value>Connexion perdue depuis {0} s</value>
+    <value>Connexion perdue depuis {0}</value>
+  </data>
+  <data name="Duration_Hours" xml:space="preserve">
+    <value>{0} h</value>
+  </data>
+  <data name="Duration_Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Duration_Seconds" xml:space="preserve">
+    <value>{0} s</value>
   </data>
   <data name="Prefs_Rules_Summary_NoFlags" xml:space="preserve">
     <value>aucun indicateur</value>
