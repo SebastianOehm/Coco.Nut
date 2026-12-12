@@ -275,4 +275,46 @@ public class MainWindowSmokeTests
     {
         public void Dispose() => action();
     }
+
+    [AvaloniaFact]
+    public void Keyboard_shortcuts_open_settings_and_history_and_exit()
+    {
+        var settingsStore = new InMemorySettingsStore();
+        var settingsService = new SettingsService(settingsStore, settingsStore.Settings);
+        var navigator = new FakeWindowNavigator();
+        var exits = 0;
+        using var vm = new MainWindowViewModel(
+            new FakeUpsMonitorEvents(),
+            new FakeShutdownEvents(),
+            settingsService,
+            navigator,
+            new FakeNotificationService(),
+            new UpdateChecker(new HttpClient()),
+            new ImmediateUiDispatcher(),
+            TimeProvider.System,
+            requestExit: () => exits++);
+        var window = new MainWindow(settingsService, requestExit: null) { DataContext = vm };
+        window.Show();
+
+        window.KeyPressQwerty(PhysicalKey.Comma, RawInputModifiers.Control);
+        window.KeyPressQwerty(PhysicalKey.H, RawInputModifiers.Control);
+        window.KeyPressQwerty(PhysicalKey.Q, RawInputModifiers.Control);
+
+        Assert.Equal(1, navigator.ShowSettingsCount);
+        Assert.Equal(1, navigator.ShowHistoryCount);
+        Assert.Equal(1, exits);
+    }
+
+    [Theory]
+    [InlineData("Cmd+OemComma", Key.OemComma)]
+    [InlineData("Cmd+Y", Key.Y)]
+    [InlineData("Cmd+Q", Key.Q)]
+    public void The_macOS_shortcuts_parse_to_the_command_key(string gesture, Key key)
+    {
+        // The macOS branch of MainWindow's OnPlatform gestures cannot run here; make sure its strings are valid.
+        var parsed = KeyGesture.Parse(gesture);
+
+        Assert.Equal(key, parsed.Key);
+        Assert.Equal(KeyModifiers.Meta, parsed.KeyModifiers);
+    }
 }

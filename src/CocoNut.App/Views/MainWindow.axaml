@@ -67,6 +67,14 @@
       </DataTemplate>
     </ResourceDictionary>
   </Window.Resources>
+  <!-- Keyboard shortcuts: Cmd on macOS, Ctrl elsewhere (Cmd+H hides the app on macOS, so history is Cmd+Y there).
+       Window key bindings rather than MenuItem.HotKey: a submenu item only joins the visual tree while its menu is open,
+       so its hot key would never be registered. -->
+  <Window.KeyBindings>
+    <KeyBinding Gesture="{OnPlatform Default='Ctrl+OemComma', macOS='Cmd+OemComma'}" Command="{Binding ShowSettingsCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default='Ctrl+H', macOS='Cmd+Y'}" Command="{Binding ShowHistoryCommand}" />
+    <KeyBinding Gesture="{OnPlatform Default='Ctrl+Q', macOS='Cmd+Q'}" Command="{Binding ExitCommand}" />
+  </Window.KeyBindings>
   <Window.Styles>
     <Style Selector="Button.infoIcon">
       <Setter Property="Background" Value="Transparent" />
@@ -148,11 +156,15 @@
   <Grid RowDefinitions="Auto,*,200">
     <Menu Grid.Row="0">
       <MenuItem Header="{x:Static loc:Strings.Main_Menu_File}">
-        <MenuItem Header="{x:Static loc:Strings.Main_Menu_Settings}" Command="{Binding ShowSettingsCommand}" />
-        <MenuItem Header="{x:Static loc:Strings.Main_Menu_History}" Command="{Binding ShowHistoryCommand}" />
+        <!-- InputGesture only shows the shortcut; Window.KeyBindings above make it work. -->
+        <MenuItem Header="{x:Static loc:Strings.Main_Menu_Settings}" Command="{Binding ShowSettingsCommand}"
+                  InputGesture="{OnPlatform Default='Ctrl+OemComma', macOS='Cmd+OemComma'}" />
+        <MenuItem Header="{x:Static loc:Strings.Main_Menu_History}" Command="{Binding ShowHistoryCommand}"
+                  InputGesture="{OnPlatform Default='Ctrl+H', macOS='Cmd+Y'}" />
         <MenuItem Header="{x:Static loc:Strings.Main_Menu_UpsVariables}" Command="{Binding ShowUpsVariablesCommand}" />
         <Separator />
-        <MenuItem Header="{x:Static loc:Strings.Main_Menu_Exit}" Command="{Binding ExitCommand}" />
+        <MenuItem Header="{x:Static loc:Strings.Main_Menu_Exit}" Command="{Binding ExitCommand}"
+                  InputGesture="{OnPlatform Default='Ctrl+Q', macOS='Cmd+Q'}" />
       </MenuItem>
       <MenuItem Header="{x:Static loc:Strings.Main_Menu_Connection}">
         <MenuItem Header="{x:Static loc:Strings.Main_Menu_Connect}" Command="{Binding ConnectCommand}" IsEnabled="{Binding CanConnect}" />
