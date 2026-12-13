@@ -153,7 +153,9 @@
       <Setter Property="Background" Value="#D32F2F" />
     </Style>
   </Window.Styles>
-  <Grid RowDefinitions="Auto,*,200">
+  <!-- Focusable (but no tab stop) so that the window always has a focused element: Avalonia only handles Alt and the
+       menu access keys while focus is inside the window, and nothing else here takes focus until the user clicks a log entry. -->
+  <Grid x:Name="LayoutRoot" RowDefinitions="Auto,*,200" Focusable="True" IsTabStop="False">
     <Menu Grid.Row="0">
       <MenuItem Header="{x:Static loc:Strings.Main_Menu_File}">
         <!-- InputGesture only shows the shortcut; Window.KeyBindings above make it work. -->
