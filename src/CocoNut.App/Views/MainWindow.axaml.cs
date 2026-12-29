@@ -1,13 +1,14 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.VisualTree;
 using CocoNut.App.Services;
 
 namespace CocoNut.App.Views;
 
 /// <summary>
-/// Main window code-behind: only the close-to-tray/minimize-to-tray window plumbing from
-/// <c>AppSettings.General</c> (WinNUT's <c>WinNUT.vb</c> had the same close/minimize-to-tray behaviour); every
-/// other behaviour lives in <see cref="CocoNut.App.ViewModels.MainWindowViewModel"/>.
+/// Main window code-behind: the close-to-tray/minimize-to-tray window plumbing from <c>AppSettings.General</c>
+/// (WinNUT's <c>WinNUT.vb</c> had the same close/minimize-to-tray behaviour) and keeping keyboard focus inside the
+/// window; every other behaviour lives in <see cref="CocoNut.App.ViewModels.MainWindowViewModel"/>.
 /// </summary>
 public partial class MainWindow : Window
 {
@@ -25,6 +26,23 @@ public partial class MainWindow : Window
         _requestExit = requestExit;
         InitializeComponent();
         Closing += OnClosing;
+        Opened += (_, _) => EnsureFocusInside();
+        Activated += (_, _) => EnsureFocusInside();
+    }
+
+    /// <summary>
+    /// Gives the layout root the keyboard focus when nothing inside the window has it. Avalonia only handles Alt and the
+    /// menu access keys (Alt+D for "Datei") while a descendant of the window is focused, and on its own nothing in this
+    /// window is, so they never fired. The root is not a tab stop and shows no focus frame when focused from code.
+    /// </summary>
+    private void EnsureFocusInside()
+    {
+        if (FocusManager?.GetFocusedElement() is Visual focused && this.IsVisualAncestorOf(focused))
+        {
+            return;
+        }
+
+        LayoutRoot.Focus();
     }
 
     private void OnClosing(object? sender, WindowClosingEventArgs e)

@@ -60,6 +60,15 @@ Follow-ups:
 
 ## Change log
 
+### 2026-12-29 – 0.3.4: Menu access keys work from the start
+* Alt and the menu access keys (Alt+D for "Datei", Alt+F for "File") did nothing on Windows after 0.3.3, not even
+  the underlines: Avalonia only handles them while an element inside the window has keyboard focus, and nothing in the
+  main window takes focus until a log entry is clicked. The main window's layout root is now focusable (no tab stop,
+  no focus frame) and takes the focus when the window opens or is activated and nothing inside it has focus.
+* The access key test no longer focuses an element itself, which had hidden this; it presses Alt+F right after
+  opening, and a new test checks that Alt alone shows the underlines and activates the menu bar. Version raised to
+  0.3.4.
+
 ### 2026-12-12 – 0.3.3: Quality of life and accessibility
 * Fixes: long event log lines wrap instead of running off the window; an emptied number field shows the value that
   will be saved again when it loses focus (it used to look empty while the old value was kept); two French strings

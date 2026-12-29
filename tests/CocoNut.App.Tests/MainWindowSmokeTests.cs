@@ -353,12 +353,26 @@ public class MainWindowSmokeTests
         Assert.False(fileMenu.IsSubMenuOpen);
         var accessText = fileMenu.GetVisualDescendants().OfType<Avalonia.Controls.Primitives.AccessText>().Single();
         Assert.Equal(char.ToLowerInvariant(Strings.Main_Menu_File[Strings.Main_Menu_File.IndexOf('_') + 1]), char.ToLowerInvariant(accessText.AccessKey));
-        // Avalonia resolves access keys from the focused element, so something in the window has to have the focus.
+        // Right after opening, without clicking anything: Avalonia only handles access keys while something inside the
+        // window has the focus, and the window has to provide that itself (this failed on Windows before it did).
         window.Activate();
-        Assert.Contains(window.GetVisualDescendants().OfType<InputElement>(), e => e.Focusable && e.IsEffectivelyVisible && e.Focus());
 
         window.KeyPress(Key.F, RawInputModifiers.Alt, PhysicalKey.F, "f");
 
         Assert.True(fileMenu.IsSubMenuOpen);
+    }
+
+    [AvaloniaFact]
+    public void Pressing_and_releasing_Alt_right_after_opening_activates_the_menu_bar()
+    {
+        using var scope = ShowWindow(DisplayStyle.Gauges, out var window, out _, out _);
+        var menuBar = window.GetLogicalDescendants().OfType<Menu>().Single();
+        window.Activate();
+
+        window.KeyPress(Key.LeftAlt, RawInputModifiers.Alt, PhysicalKey.AltLeft, null);
+        Assert.True(((IInputRoot)window).ShowAccessKeys); // the underlines appear while Alt is held
+        window.KeyRelease(Key.LeftAlt, RawInputModifiers.None, PhysicalKey.AltLeft, null);
+
+        Assert.True(menuBar.IsOpen); // the menu bar is active, ready for the arrow keys or a letter
     }
 }
